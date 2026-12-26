@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Pulsar.ai — узнаём фуру без номера</title>
+  <meta name="description" content="Водитель снял номер перед весовой аркой. Покажем, как узнать фуру по царапинам, наклейкам и грузу.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#FDFDFD">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:title" content="Вес есть. Чья машина — неизвестно">
+  <meta property="og:description" content="Покажем, как узнать фуру без номера по царапинам, наклейкам и грузу.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/src/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/src/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Начальные состояния анимаций включаются только вместе со скриптом.
+    // Если скрипт не загрузился за 4 секунды, показываем всё сразу.
+    document.documentElement.classList.add('js')
+    setTimeout(function () {
+      if (!window.motionReady) document.documentElement.classList.remove('js')
+    }, 4000)
+  </script>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержанию</a>
+
+  <header class="header sec">
+    <div class="col header__row">
+      <div class="brand">
+        <img class="brand__logo" src="/logo.svg" width="148" height="30" alt="Pulsar.ai">
+        <span class="brand__note">Весовой контроль</span>
+      </div>
+      <nav class="nav" aria-label="Разделы страницы">
+        <a href="#photos">Проблема</a>
+        <a href="#search">Как узнаём фуру</a>
+        <a href="#why">Зачем это нужно</a>
+        <a href="#check">Как проверим</a>
+      </nav>
+      <button class="round menu-open" type="button" aria-haspopup="dialog" aria-label="Открыть меню">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <dialog class="menu" aria-label="Меню">
+    <div class="menu__sheet">
+      <div class="header sec">
+        <div class="col header__row">
+          <div class="brand">
+            <img class="brand__logo" src="/logo.svg" width="148" height="30" alt="Pulsar.ai">
+            <span class="brand__note">Весовой контроль</span>
+          </div>
+          <button class="round menu-close" type="button" aria-label="Закрыть меню">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="sec menu__body">
+        <div class="col">
+          <nav class="menu__links" aria-label="Разделы страницы">
+            <a href="#photos">Проблема</a>
+            <a href="#search">Как узнаём фуру</a>
+            <a href="#why">Зачем это нужно</a>
+            <a href="#check">Как проверим</a>
+          </nav>
+          <div class="menu__contacts">
+            <p>Контакты</p>
+            <a class="wide" href="{{phoneLink}}">{{phone}}</a>
+            <a href="{{whatsappLink}}" target="_blank" rel="noopener">WhatsApp</a>
+            <a href="{{telegramLink}}" target="_blank" rel="noopener">Telegram</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 1 · Проблема -->
+    <section class="sec" aria-labelledby="h-hero">
+      <div class="col hero">
+        <div class="hero__text">
+          <h1 id="h-hero">Вес есть.<br>Чья машина —<br>неизвестно</h1>
+          <div class="hero__more">
+            <p>Водитель снял номер перед весовой аркой. Покажем, как узнать фуру по царапинам, наклейкам и грузу.</p>
+            <a class="btn btn--dark" href="#photos">
+              Посмотреть, как её узнать
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="hero__photo crop">
+          <div class="crop__in">
+            <img src="/img/front-1200.webp"
+              srcset="/img/front-480.webp 480w, /img/front-800.webp 800w, /img/front-1200.webp 1200w, /img/front-1800.webp 1800w, /img/front-2400.webp 2400w"
+              sizes="(min-width: 1248px) 920px, (min-width: 992px) 90vw, (min-width: 768px) 100vw, 100vw"
+              width="2400" height="1792" fetchpriority="high"
+              alt="Красный КамАЗ спереди под весовой аркой. На бампере пустое место вместо номера">
+            <span class="corners hero__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span class="hero__chip"><span class="chip">Номера нет</span></span>
+          </div>
+          <span class="steps-art" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 · Три снимка -->
+    <section class="sec" id="photos" aria-labelledby="h-photos">
+      <div class="col block">
+        <div class="head">
+          <p class="eyebrow">Три снимка</p>
+          <h2 id="h-photos">Номер был, исчез и вернулся</h2>
+        </div>
+        <div class="trio">
+          <figure class="trio__card">
+            <div class="trio__photo crop"><img src="/img/before-800.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w" sizes="(min-width: 1248px) 557px, (min-width: 768px) 46vw, 136vw" width="2400" height="1800" loading="lazy" alt="КамАЗ с тентом на дороге, номер на месте"></div>
+            <figcaption><span>До арки</span><img class="plate" src="/img/plate-840.webp" srcset="/img/plate-420.webp 420w, /img/plate-840.webp 840w" sizes="205px" width="840" height="181" loading="lazy" alt="Номер 000 AAA 00"></figcaption>
+          </figure>
+          <figure class="trio__card trio__card--gone">
+            <div class="trio__photo crop"><img src="/img/under-800.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w" sizes="(min-width: 1248px) 557px, (min-width: 768px) 46vw, 136vw" width="2400" height="1800" loading="lazy" alt="Тот же КамАЗ под весовой аркой, номера нет"></div>
+            <figcaption><span>Под аркой</span><span class="slot"><span class="slot__empty">Номера нет</span><img class="plate slot__ghost" src="/img/plate-420.webp" width="840" height="181" loading="lazy" alt="" aria-hidden="true"></span></figcaption>
+          </figure>
+          <figure class="trio__card trio__card--back">
+            <div class="trio__photo crop"><img src="/img/after-800.webp" srcset="/img/after-480.webp 480w, /img/after-800.webp 800w, /img/after-1200.webp 1200w" sizes="(min-width: 1248px) 557px, (min-width: 768px) 46vw, 136vw" width="2400" height="1800" loading="lazy" alt="Тот же КамАЗ после арки, номер снова на месте"></div>
+            <figcaption><span>После арки</span><img class="plate" src="/img/plate-840.webp" srcset="/img/plate-420.webp 420w, /img/plate-840.webp 840w" sizes="205px" width="840" height="181" loading="lazy" alt="Номер 000 AAA 00"></figcaption>
+          </figure>
+        </div>
+        <div class="fines">
+          <div class="fines__video">
+            <p>«КазАвтоЖол» показал видео: водители снимают номера перед станцией, проезжают и ставят их обратно</p>
+            <a class="link" href="https://365info.kz/2026/12/na-trassah-kazahstana-vyyavili-362-tysyachi-peregruzov" target="_blank" rel="noopener">365info.kz, декабрь 2026</a>
+          </div>
+          <div class="fines__sums">
+            <div class="fine">
+              <p class="fine__name">Штраф за езду без номера</p>
+              <p class="fine__sum">43 250 ₸</p>
+              <div class="squares" data-squares="1" aria-hidden="true"></div>
+            </div>
+            <div class="fine">
+              <p class="fine__name">За перегруз на 10 тонн и больше для малого бизнеса</p>
+              <p class="fine__sum">2 076 000 ₸</p>
+              <div class="squares" data-squares="48" aria-hidden="true"></div>
+              <p class="fine__note">Один квадрат — 43 250 ₸. <a class="link" href="https://zakon.uchet.kz/rus/docs/K1400000235" target="_blank" rel="noopener">Кодекс об административных правонарушениях, 2026 год</a></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · Поиск примет -->
+    <section class="sec" id="search" aria-labelledby="h-search">
+      <div class="col block block--search">
+        <div class="head">
+          <p class="eyebrow">Поиск примет</p>
+          <h2 id="h-search">Нажмите на отметку.<br>Найдите хотя бы две приметы</h2>
+        </div>
+        <div class="search">
+          <div class="search__shots">
+            <div class="shot shot--main" data-shot>
+              <div class="shot__stage">
+                <div class="shot__img"><img src="/img/under-1200.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w, /img/under-1800.webp 1800w, /img/under-2400.webp 2400w" sizes="(min-width: 1248px) 776px, (min-width: 992px) 64vw, (min-width: 768px) 95vw, 124vw" width="2400" height="1800" loading="lazy" alt="КамАЗ под весовой аркой. Колёса закрыты бетонным ограждением"></div>
+                <div class="marks">
+                  <svg class="marks__lines marks__lines--wide" viewBox="0 0 776 582" aria-hidden="true"><path d="M222 340L304 317M460 364L412 326M632 146L560 206"/></svg>
+                  <svg class="marks__lines marks__lines--phone" viewBox="0 0 480 360" aria-hidden="true"><path d="M133 216L188 196M297 238L255 202M375 96L346 127"/></svg>
+                  <button class="mark mark--left" type="button" data-feature="scratch" aria-label="Царапина на двери: приблизить"><span class="mark__ring"></span><span class="mark__dot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span class="mark__pill"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><b>Царапина</b></span></button>
+                  <button class="mark" type="button" data-feature="sticker" aria-label="Наклейка на кабине: приблизить"><span class="mark__ring"></span><span class="mark__dot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span class="mark__pill"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><b>Наклейка</b></span></button>
+                  <button class="mark" type="button" data-feature="cargo" aria-label="Груз и тент: приблизить"><span class="mark__ring"></span><span class="mark__dot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span class="mark__pill"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><b>Груз</b></span></button>
+                  <button class="mark" type="button" data-feature="wheel" aria-label="Колесо: приблизить"><span class="mark__ring"></span><span class="mark__dot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span class="unknown" aria-hidden="true">?</span></span></button>
+                </div>
+              </div>
+              <span class="place">Под аркой</span>
+              <span class="corners shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <svg class="shot__dashed" aria-hidden="true"><rect x="2" y="2" rx="12"/></svg>
+              <span class="shot__label"><svg class="tick" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><span class="unknown" aria-hidden="true">?</span><b></b></span>
+            </div>
+            <div class="shot shot--side" data-shot>
+              <div class="shot__stage"><div class="shot__img"><img src="/img/before-800.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w, /img/before-2400.webp 2400w" sizes="(min-width: 1248px) 384px, (min-width: 992px) 32vw, (min-width: 768px) 48vw, 62vw" width="2400" height="1800" loading="lazy" alt="Тот же КамАЗ до арки"></div></div>
+              <span class="place">До арки</span>
+              <span class="corners shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <div class="shot shot--side" data-shot>
+              <div class="shot__stage"><div class="shot__img"><img src="/img/after-800.webp" srcset="/img/after-480.webp 480w, /img/after-800.webp 800w, /img/after-1200.webp 1200w, /img/after-1800.webp 1800w, /img/after-2400.webp 2400w" sizes="(min-width: 1248px) 384px, (min-width: 992px) 32vw, (min-width: 768px) 48vw, 62vw" width="2400" height="1800" loading="lazy" alt="Тот же КамАЗ после арки"></div></div>
+              <span class="place">После арки</span>
+              <span class="corners shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+          <div class="search__bar">
+            <div class="counter">
+              <div class="counter__squares" aria-hidden="true"><i></i><i></i><i></i><i><span>?</span></i></div>
+              <p class="counter__text" role="status">Найдено 0 из 4</p>
+            </div>
+            <div class="search__buttons">
+              <button class="btn btn--light" type="button" data-zoom-out hidden>Показать всю фуру</button>
+              <a class="btn btn--dark" href="#result" data-show-result hidden>Показать результат <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · Результат -->
+    <section class="sec" id="result" aria-labelledby="h-result">
+      <div class="col block block--result">
+        <div class="verdict">
+          <p class="verdict__wait" aria-hidden="true">Сравниваем царапину, наклейку, груз и колесо</p>
+          <h2 class="verdict__title" id="h-result" tabindex="-1">Вероятно,<br>та же фура</h2>
+          <div class="verdict__score">
+            <div class="score" aria-hidden="true"><i></i><i></i><i></i><i class="unknown">?</i></div>
+            <p>Совпало 3 из 4 примет</p>
+          </div>
+        </div>
+        <div class="pair">
+          <svg class="pair__links" aria-hidden="true"></svg>
+          <span class="pair__middle" aria-hidden="true"><span class="pair__arrow pair__arrow--side"><svg width="96" height="48" viewBox="0 0 96 48"><path d="M30 24h36M56 14l10 10-10 10"/></svg></span></span>
+          <figure class="pair__fig">
+            <div class="pair__photo">
+              <img src="/img/before-1200.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w" sizes="(min-width: 1248px) 551px, (min-width: 768px) 46vw, 92vw" width="2400" height="1800" loading="lazy" alt="КамАЗ до арки, номер на месте">
+              <span class="corners corners--brand" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </div>
+            <figcaption><span>До арки</span><img class="plate" data-plate-from src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt="Номер 000 AAA 00"></figcaption>
+          </figure>
+          <span class="pair__arrow pair__arrow--down" aria-hidden="true"><svg width="44" height="68" viewBox="0 0 44 68"><path d="M22 18v32M13 41l9 9 9-9"/></svg></span>
+          <figure class="pair__fig pair__fig--guess">
+            <div class="pair__photo">
+              <img src="/img/under-1200.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w, /img/under-1800.webp 1800w" sizes="(min-width: 1248px) 551px, (min-width: 768px) 46vw, 92vw" width="2400" height="1800" loading="lazy" alt="КамАЗ под аркой, номера нет">
+              <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+              <span class="pair__unseen unknown" aria-hidden="true">?</span>
+            </div>
+            <figcaption><span>Под аркой</span><span class="guess"><span class="guess__slot"><img data-plate-to src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt="Предположительно номер 000 AAA 00"></span><b aria-hidden="true">?</b></span></figcaption>
+          </figure>
+        </div>
+        <div class="same">
+          <h3>Что совпало</h3>
+          <ul class="same__list">
+            <li class="same__card">
+              <div class="same__pair">
+                <div class="frag"><img src="/img/scratch-before.webp" width="626" height="455" loading="lazy" alt="Царапина на двери до арки"><span>До арки</span></div>
+                <div class="frag"><img src="/img/scratch-under.webp" width="626" height="455" loading="lazy" alt="Та же царапина под аркой"><span>Под аркой</span></div>
+              </div>
+              <p><svg class="ok" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Царапина на двери</p>
+            </li>
+            <li class="same__card">
+              <div class="same__pair">
+                <div class="frag"><img src="/img/sticker-before.webp" width="540" height="392" loading="lazy" alt="Жёлтая наклейка на кабине до арки"><span>До арки</span></div>
+                <div class="frag"><img src="/img/sticker-under.webp" width="540" height="392" loading="lazy" alt="Та же наклейка под аркой"><span>Под аркой</span></div>
+              </div>
+              <p><svg class="ok" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Наклейка на кабине</p>
+            </li>
+            <li class="same__card">
+              <div class="same__pair">
+                <div class="frag"><img src="/img/cargo-before.webp" width="772" height="560" loading="lazy" alt="Серый тент с голубой заплатой до арки"><span>До арки</span></div>
+                <div class="frag"><img src="/img/cargo-under.webp" width="772" height="560" loading="lazy" alt="Тот же тент под аркой"><span>Под аркой</span></div>
+              </div>
+              <p><svg class="ok" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Груз и тент</p>
+            </li>
+            <li class="same__card">
+              <div class="same__pair">
+                <div class="frag"><img src="/img/wheel-before.webp" width="578" height="420" loading="lazy" alt="Переднее колесо до арки"><span>До арки</span></div>
+                <div class="frag"><img src="/img/wheel-under.webp" width="578" height="420" loading="lazy" alt="Под аркой колесо закрыто бетонным ограждением"><span>Под аркой</span></div>
+              </div>
+              <p><i class="unknown" aria-hidden="true">?</i>Колесо: не видно</p>
+            </li>
+          </ul>
+        </div>
+        <p class="decides"><span>Система подсказывает.</span> Решение принимает человек.</p>
+      </div>
+    </section>
+
+    <!-- 5 · Зачем это нужно -->
+    <section class="sec" id="why" aria-labelledby="h-why">
+      <div class="col block">
+        <div class="head">
+          <h2 id="h-why">Станции умеют взвешивать.<br>Научим их узнавать</h2>
+        </div>
+        <div>
+          <div class="versus" role="table" aria-labelledby="h-why">
+            <div class="versus__row versus__row--head" role="row">
+              <span role="columnheader"></span>
+              <span class="versus__now" role="columnheader">Сейчас</span>
+              <span class="versus__new" role="columnheader">С Pulsar.ai</span>
+            </div>
+            <div class="versus__row" role="row">
+              <span class="versus__q" role="rowheader">Сколько весит?</span>
+              <span class="versus__now" role="cell"><small aria-hidden="true">Сейчас</small><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#i-yes"/></svg>Станция знает</span>
+              <span class="versus__new" role="cell"><small aria-hidden="true">С Pulsar.ai</small><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#i-yes"/></svg>Станция знает</span>
+            </div>
+            <div class="versus__row" role="row">
+              <span class="versus__q" role="rowheader">Какой номер?</span>
+              <span class="versus__now versus__no" role="cell"><small aria-hidden="true">Сейчас</small><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#i-no"/></svg>Не видно</span>
+              <span class="versus__new" role="cell"><small aria-hidden="true">С Pulsar.ai</small><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#i-yes"/></svg>Был на снимке до арки</span>
+            </div>
+            <div class="versus__row" role="row">
+              <span class="versus__q" role="rowheader">Чья машина?</span>
+              <span class="versus__now versus__no" role="cell"><small aria-hidden="true">Сейчас</small><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#i-no"/></svg>Неизвестно</span>
+              <span class="versus__new" role="cell"><small aria-hidden="true">С Pulsar.ai</small><svg viewBox="0 0 36 36" aria-hidden="true"><use href="#i-yes"/></svg>Вероятно, та же фура</span>
+            </div>
+          </div>
+          <p class="versus__note">Система находит прежний снимок по царапинам, наклейкам, грузу и колёсам. Решает инспектор</p>
+          <div class="facts">
+            <div class="fact">
+              <p class="fact__num">76 000</p>
+              <div>
+                <p class="fact__text">предполагаемых нарушителей станции не смогли установить за 2025 год</p>
+                <p class="fact__src">Причины не названы. Депутат Екатерина Смышляева, <a class="link" href="https://astanatv.kz/ru/news/178785/" target="_blank" rel="noopener">Astana TV</a></p>
+              </div>
+            </div>
+            <div class="fact">
+              <p class="fact__num">362 328</p>
+              <div>
+                <p class="fact__text">раз станции на республиканских дорогах зафиксировали лишний вес за 11 месяцев 2026 года</p>
+                <p class="fact__src">«КазАвтоЖол», <a class="link" href="https://tengrinews.kz/autoroads/nomera-snyali-peregruz-ostalsya-voditeli-bolshegruzov-615687/" target="_blank" rel="noopener">Tengri Auto</a></p>
+              </div>
+            </div>
+            <div class="fact">
+              <p class="fact__num">83</p>
+              <div>
+                <p class="fact__text">весовые станции уже стоят в стране. Начать можно с одной</p>
+                <p class="fact__src">На 20 октября 2026 года, <a class="link" href="https://fbrk.kz/news/asel-zhanasova-vozglavila-ministerstvo-transporta-na-fone-problem-otrasli" target="_blank" rel="noopener">ФБРК</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · Проверка на одной арке -->
+    <section class="sec" id="check" aria-labelledby="h-check">
+      <div class="col block">
+        <div class="head">
+          <p class="eyebrow">Сейчас это идея. Вот как проверим её на дороге</p>
+          <h2 id="h-check">Спрячем номер от системы.<br>Узнает ли она фуру?</h2>
+        </div>
+        <div>
+          <ol class="plan">
+            <li class="plan__card">
+              <div class="plan__art"><span class="plan__plate"><img src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt=""></span></div>
+              <div class="plan__text">
+                <span class="plan__num">1</span>
+                <h3>Снимем фуры с номером</h3>
+                <p>Поставим камеры до и после одной арки. Номер на месте, правильный ответ известен</p>
+              </div>
+            </li>
+            <li class="plan__card plan__card--hide">
+              <div class="plan__art">
+                <span class="plan__plate"><img src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt=""><img class="plan__glass" src="/img/plate-hidden-840.webp" width="840" height="181" alt=""><svg class="plan__eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49M14.084 14.158a3 3 0 0 1-4.242-4.242M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143M2 2l20 20"/></svg></span>
+                <div class="plan__pills" aria-hidden="true"><span>Царапины</span><span>Наклейки</span><span>Груз</span><span>Колёса</span></div>
+              </div>
+              <div class="plan__text">
+                <span class="plan__num">2</span>
+                <h3>Закроем номер</h3>
+                <p>Системе останутся только приметы: царапины, наклейки, груз и колёса</p>
+              </div>
+            </li>
+            <li class="plan__card">
+              <div class="plan__art plan__art--dark">
+                <ul class="answers">
+                  <li><svg viewBox="0 0 28 28" aria-hidden="true"><path class="fill" fill="#22D3EE" d="M0 0h28v28H0z"/><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Узнала верно</li>
+                  <li><svg viewBox="0 0 28 28" aria-hidden="true"><path class="fill" fill="#EF4444" d="M0 0h28v28H0z"/><path d="M9 9l10 10M19 9L9 19"/></svg>Ошиблась</li>
+                  <li><svg viewBox="0 0 28 28" aria-hidden="true"><path class="fill" fill="#FBBF24" d="M0 0h28v28H0z"/><path d="M8 14h12"/></svg>Не уверена</li>
+                </ul>
+              </div>
+              <div class="plan__text">
+                <span class="plan__num">3</span>
+                <h3>Посчитаем ответы</h3>
+                <p>Отдельно днём, ночью, в снег и для одинаковых фур одной компании</p>
+              </div>
+            </li>
+          </ol>
+          <div class="needs">
+            <div><h3>Что нужно для начала</h3><p>Одна арка, камеры до и после неё и доступ к снимкам станции</p></div>
+            <div><h3>Что получим в конце</h3><p>Честные цифры. По ним решим, ставить ли систему на другие арки</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 · Встреча -->
+    <section class="sec" id="meeting" aria-labelledby="h-meeting">
+      <div class="col meeting">
+        <div class="meeting__panel">
+          <h2 id="h-meeting">Проверим<br>на одной арке?</h2>
+          <p class="meeting__text">Сейчас это идея. Обсудим, где и как проверить её на дороге.</p>
+          <div class="meeting__action">
+            <a class="btn btn--dark btn--main" href="{{meetingLink}}" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+              Назначить встречу
+            </a>
+            <p>Обсудим проверку на одной арке. Можно по видео. Откроется WhatsApp</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="sec footer">
+    <div class="col">
+      <div class="footer__cols">
+        <div class="footer__brand">
+          <img class="brand__logo" src="/logo.svg" width="148" height="30" loading="lazy" alt="Pulsar.ai">
+          <div>
+            <p class="footer__claim">Узнаём фуру без номера</p>
+            <p class="footer__small">{{company}}<br>{{bin}}</p>
+          </div>
+        </div>
+        <nav class="footer__list" aria-label="Разделы страницы, подвал">
+          <p>На странице</p>
+          <a href="#photos">Проблема</a>
+          <a href="#search">Как узнаём фуру</a>
+          <a href="#why">Зачем это нужно</a>
+          <a href="#check">Как проверим</a>
+        </nav>
+        <div class="footer__list">
+          <p>Контакты</p>
+          <a class="wide" href="{{phoneLink}}">{{phone}}</a>
+          <a href="{{whatsappLink}}" target="_blank" rel="noopener">WhatsApp</a>
+          <a href="{{telegramLink}}" target="_blank" rel="noopener">Telegram</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© {{year}} Pulsar.ai. Все права защищены</p>
+        <p>Снимки на странице созданы ИИ, приметы — пример</p>
+      </div>
+    </div>
+  </footer>
+
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-yes" viewBox="0 0 36 36"><path fill="#0A0A0A" d="M0 0h36v36H0z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10 18.5l5.5 5.5L26 12.5"/></symbol>
+    <symbol id="i-no" viewBox="0 0 36 36"><path fill="none" stroke="#5C6166" stroke-width="1.75" stroke-dasharray="4 3" d="M1 1h34v34H1z"/><path fill="none" stroke="#5C6166" stroke-width="3" stroke-linecap="round" d="M12.5 12.5l11 11M23.5 12.5l-11 11"/></symbol>
+  </svg>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
