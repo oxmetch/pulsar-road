@@ -1,11 +1,12 @@
 // Анимации, которые запускаются прокруткой. Каждая играет один раз.
 // Номера А0–А10 совпадают с описанием движения в макете.
-import { gsap, ScrollTrigger } from './motion.js'
+import { gsap, ScrollTrigger, whenSeen } from './motion.js'
 
 const $ = (sel, root = document) => root.querySelector(sel)
 const $$ = (sel, root = document) => gsap.utils.toArray(sel, root)
 
-const once = (trigger, start) => ({ trigger, start, once: true })
+// Блок проявляется, едва показался снизу: пустых мест при прокрутке не остаётся
+const EDGE = 'top 88%'
 
 // А0. Рамка сходится к пустому месту на бампере, затем подпись «Номера нет»
 function emptyPlate() {
@@ -34,28 +35,35 @@ function threePhotos({ row }) {
   const comeBack = (tl, card, at) =>
     tl.fromTo(parts(card).plate, { opacity: 0, scale: 0.95 }, { opacity: 1, scale: 1, duration: 0.3 }, at)
 
+  // История с номером ждёт, пока на экране появятся подписи под снимками
+  const story = (card) => [$('figcaption', card), 'bottom 95%']
+
   if (row) {
-    const tl = gsap.timeline({ scrollTrigger: once('.trio', 'top 70%') })
-    tl.from(cards, { autoAlpha: 0, y: 16, stagger: 0.15 })
-    vanish(tl, cards[1], '+=0.15')
+    whenSeen(gsap.timeline().from(cards, { autoAlpha: 0, y: 16, stagger: 0.08 }), '.trio', EDGE)
+    const tl = gsap.timeline()
+    vanish(tl, cards[1], 0.6)
     comeBack(tl, cards[2], '+=0.1')
+    whenSeen(tl, ...story(cards[1]))
     return
   }
   cards.forEach((card, i) => {
-    const tl = gsap.timeline({ scrollTrigger: once(card, 'top 80%') })
-    tl.from(card, { autoAlpha: 0, y: 16 })
-    if (i === 1) vanish(tl, card, '+=0.25')
-    if (i === 2) comeBack(tl, card, '+=0.1')
+    whenSeen(gsap.timeline().from(card, { autoAlpha: 0, y: 16 }), card, EDGE)
+    if (i === 0) return
+    const tl = gsap.timeline()
+    if (i === 1) vanish(tl, card, 0.4)
+    else comeBack(tl, card, 0.3)
+    whenSeen(tl, ...story(card))
   })
 }
 
 // А3. Один квадрат против сорока восьми: 15 мс на квадрат
 function fines() {
   const [single, many] = $$('.squares')
-  gsap
-    .timeline({ scrollTrigger: once(many, 'top 85%') })
+  const tl = gsap
+    .timeline()
     .from(single.children, { opacity: 0, duration: 0.24 })
     .from(many.children, { opacity: 0, duration: 0.12, stagger: 0.015 }, '+=0.15')
+  whenSeen(tl, many, EDGE)
 }
 
 // А9. Верхний и нижний фрагменты сдвигаются друг к другу, потом галочка
@@ -66,7 +74,7 @@ function sameFeatures({ stacked }) {
     const [before, under] = $$('.frag', card)
     tl.from(before, { opacity: 0, [axis]: -8 }, at)
       .from(under, { opacity: 0, [axis]: 8 }, '<')
-      .from($('p > :first-child', card), { opacity: 0, scale: 0.8, duration: 0.24 }, '<0.25')
+      .from($('p > :first-child', card), { opacity: 0, scale: 0.95, duration: 0.24 }, '<0.25')
   }
   // Карточки одного ряда идут друг за другом, каждый ряд ждёт своей прокрутки
   const rows = new Map()
@@ -75,8 +83,9 @@ function sameFeatures({ stacked }) {
     rows.set(key, [...(rows.get(key) ?? []), card])
   })
   rows.forEach((row) => {
-    const tl = gsap.timeline({ scrollTrigger: once(row[0], 'top 80%') })
+    const tl = gsap.timeline()
     row.forEach((card, i) => build(tl, card, i * 0.08))
+    whenSeen(tl, row[0], EDGE)
   })
 }
 
@@ -88,17 +97,13 @@ function plan({ row }) {
       .from($('.plan__eye', card), { opacity: 0, scale: 0.9, duration: 0.2 }, '-=0.15')
       .from($$('.plan__pills span', card), { opacity: 0, y: 6, duration: 0.24, stagger: 0.06 }, '-=0.05')
   }
-  if (row) {
-    const tl = gsap.timeline({ scrollTrigger: once('.plan', 'top 65%') })
-    tl.from(cards, { autoAlpha: 0, y: 16, stagger: 0.1 })
-    hide(tl, cards[1], '+=0.1')
-    return
-  }
-  cards.forEach((card, i) => {
-    const tl = gsap.timeline({ scrollTrigger: once(card, 'top 80%') })
-    tl.from(card, { autoAlpha: 0, y: 16 })
-    if (i === 1) hide(tl, card, '+=0.2')
-  })
+  if (row) whenSeen(gsap.timeline().from(cards, { autoAlpha: 0, y: 16, stagger: 0.08 }), '.plan', EDGE)
+  else cards.forEach((card) => whenSeen(gsap.timeline().from(card, { autoAlpha: 0, y: 16 }), card, EDGE))
+
+  // Стекло закрывает номер, когда виден и сам номер, и приметы под ним
+  const tl = gsap.timeline()
+  hide(tl, cards[1], 0.4)
+  whenSeen(tl, $('.plan__pills', cards[1]), 'bottom 95%')
 }
 
 export function initReveal() {

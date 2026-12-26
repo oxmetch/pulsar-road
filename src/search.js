@@ -1,5 +1,5 @@
 // Поиск примет: четыре отметки, приближение трёх снимков к одному месту, счётчик.
-import { gsap, ScrollTrigger, easeInOut, reduced } from './motion.js'
+import { gsap, easeMove, reduced } from './motion.js'
 import { t } from './i18n/script.js'
 
 // x, y — центр приближения; fx, fy, fw, fh — рамка. Всё в долях снимка, поэтому
@@ -35,6 +35,12 @@ export function initSearch({ onShowResult }) {
   const found = new Set()
   let zoomed = null
   let timeline = null
+  // Уже 992 обе кнопки стоят на одном месте, и высота блока не меняется
+  const oneSlot = window.matchMedia('(max-width: 991px)')
+
+  // Слой под движение держим только на время движения: иначе крупный план мутнее
+  const images = shots.map((s) => s.img)
+  const layers = (on) => gsap.set(images, { willChange: on ? 'transform' : 'auto' })
 
   // ── Геометрия ──
   // Сдвиг снимка, чтобы примета встала в центр окна, а края снимка не показались
@@ -76,7 +82,6 @@ export function initSearch({ onShowResult }) {
     if (i >= 2 && resultButton.hidden) {
       resultButton.hidden = false
       gsap.from(resultButton, { opacity: 0, y: reduced() ? 0 : 12, duration: 0.24, clearProps: 'all' })
-      ScrollTrigger.refresh()
     }
   }
 
@@ -93,9 +98,10 @@ export function initSearch({ onShowResult }) {
     const frames = f.unseen ? [] : shots.map((s) => s.frame)
     zoomed = key
     found.add(key)
-    pulse?.kill()
-    gsap.set('.mark__ring', { opacity: 0 })
+    stopPulse()
     timeline?.kill()
+    gsap.set(resultButton, { clearProps: 'opacity,transform' })
+    root.classList.add('is-zoomed')
     marksBox.inert = true
     main.el.classList.add('is-zoomed')
     label.classList.toggle('is-unseen', Boolean(f.unseen))
@@ -117,21 +123,24 @@ export function initSearch({ onShowResult }) {
     } else {
       const ring = mark.querySelector('.mark__ring')
       timeline
-        .to(others, { autoAlpha: 0, duration: 0.15 }, 0)
-        .fromTo(ring, { opacity: 0.7, scale: 1 }, { opacity: 0, scale: 1.6, duration: 0.3 }, 0)
-        .to(mark, { autoAlpha: 0, duration: 0.15 }, 0.1)
+        .to(others, { autoAlpha: 0, duration: 0.12 }, 0)
+        .fromTo(ring, { opacity: 0.7, scale: 1 }, { opacity: 0, scale: 1.6, duration: 0.24 }, 0)
+        .to(mark, { autoAlpha: 0, duration: 0.12 }, 0.06)
+      // Снимки отзываются сразу, без паузы после нажатия
+      layers(true)
       shots.forEach((shot, i) =>
-        timeline.to(shot.img, { ...places[i].image, duration: 0.4, ease: easeInOut }, 0.15),
+        timeline.to(shot.img, { ...places[i].image, duration: 0.4, ease: easeMove }, 0),
       )
+      timeline.call(layers, [false], 0.4)
       timeline.fromTo(
         f.unseen ? dashed : frames,
         { autoAlpha: 0, scale: f.unseen ? 1 : 1.25 },
-        { autoAlpha: 1, scale: 1, stagger: 0.06 },
-        0.55,
+        { autoAlpha: 1, scale: 1, stagger: 0.04 },
+        0.32,
       )
       timeline
-        .call(renderCounter, null, 0.75)
-        .fromTo(label, { autoAlpha: 0, scale: 0.95 }, { autoAlpha: 1, scale: 1 }, 0.75)
+        .call(renderCounter, null, 0.42)
+        .fromTo(label, { autoAlpha: 0, scale: 0.95 }, { autoAlpha: 1, scale: 1 }, 0.42)
       if (instant) timeline.progress(1)
     }
 
@@ -148,37 +157,58 @@ export function initSearch({ onShowResult }) {
     timeline?.kill()
     renderCounter()
     main.el.classList.remove('is-zoomed')
+    root.classList.remove('is-zoomed')
+    if (!reduced()) layers(true)
     timeline = gsap.timeline()
     timeline
       .to([shots.map((s) => s.frame), dashed, label], { autoAlpha: 0, duration: 0.12 }, 0)
-      .to(shots.map((s) => s.img), { x: 0, y: 0, scale: 1, duration: 0.3, ease: easeInOut }, 0.05)
+      .to(images, { x: 0, y: 0, scale: 1, duration: 0.3, ease: easeMove }, 0)
+      .call(layers, [false], 0.3)
       .to([marks, lines], { autoAlpha: 1, duration: 0.2 }, 0.3)
       .call(openMarks, null, 0.35)
       // Отметка снова видна, возвращаем на неё фокус
       .call(() => {
         if (keepFocus) marks.find((m) => m.dataset.feature === key).focus({ preventScroll: true })
       }, null, 0.36)
+    if (oneSlot.matches && !resultButton.hidden) {
+      timeline.fromTo(resultButton, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.2, clearProps: 'opacity,transform' }, 0.15)
+    }
     marksBox.inert = false
     outButton.hidden = true
     if (instant || reduced()) timeline.progress(1)
+    else timeline.call(remind, null, 0.5)
   }
 
   // ── А4. Отметки по очереди подсказывают, что на них можно нажать ──
+  // Два круга, меньше пяти секунд, и стоп. После каждой приметы один раз напоминаем об оставшихся.
   let pulse = null
-  if (!reduced()) {
-    pulse = gsap.timeline({
-      repeat: -1,
-      scrollTrigger: { trigger: main.el, start: 'top 80%', end: 'bottom 10%', toggleActions: 'play pause resume pause' },
-    })
-    marks.forEach((mark, i) =>
-      pulse.fromTo(
+  const wave = (list, options) => {
+    const tl = gsap.timeline(options)
+    list.forEach((mark, i) =>
+      tl.fromTo(
         mark.querySelector('.mark__ring'),
         { opacity: 0.8, scale: 1 },
         { opacity: 0, scale: 1.6, duration: 1.2, immediateRender: false },
-        i * 0.4,
+        i * 0.3,
       ),
     )
-    pulse.to({}, { duration: 0.6 })
+    return tl
+  }
+  function stopPulse() {
+    pulse?.scrollTrigger?.kill()
+    pulse?.kill()
+    gsap.set('.mark__ring', { opacity: 0 })
+  }
+  function remind() {
+    stopPulse()
+    pulse = wave(marks.filter((m) => !found.has(m.dataset.feature)))
+  }
+  if (!reduced()) {
+    pulse = wave(marks, {
+      repeat: 1,
+      repeatDelay: 0.2,
+      scrollTrigger: { trigger: main.el, start: 'top 60%', end: 'bottom 10%', toggleActions: 'play pause resume pause' },
+    })
   }
 
   // ── События ──

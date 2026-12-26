@@ -298,9 +298,9 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 /* Сцена: снимок целиком. На телефоне он шире окна и сдвинут к кабине */
 .shot__stage { position: absolute; top: 0; left: -26.2%; width: 148.15%; aspect-ratio: 4 / 3; }
 .shot--side .shot__stage { left: -17.7%; width: 153.2%; }
-.shot__img { position: absolute; inset: 0; transform-origin: 0 0; will-change: transform; }
+.shot__img { position: absolute; inset: 0; transform-origin: 0 0; }
 .shot__img img { width: 100%; height: 100%; }
-.place { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; height: 32px; padding-inline: 16px; border-radius: 999px; background: var(--surface); font-size: 16px; font-weight: 500; }
+.place { position: absolute; left: 8px; top: 8px; display: flex; white-space: nowrap; align-items: center; height: 32px; padding-inline: 16px; border-radius: 999px; background: var(--surface); font-size: 16px; font-weight: 500; }
 .shot--main .place { height: 36px; }
 
 .marks, .marks__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -349,8 +349,10 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .counter__squares i.is-unseen { border: 2px dashed var(--unknown); }
 .counter__squares i.is-unseen span { display: grid; }
 .counter__text { font-size: 20px; line-height: 28px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-.search__buttons { display: grid; gap: 8px; }
-.search__buttons .btn { height: 52px; }
+/* Место под кнопку есть всегда, поэтому блок не меняет высоту. Пока снимок приближён, на нём «Показать всю фуру» */
+.search__buttons { display: grid; min-height: 52px; }
+.search__buttons .btn { grid-area: 1 / 1; height: 52px; }
+@media (max-width: 991px) { .search.is-zoomed [data-show-result] { visibility: hidden; } }
 @media (min-width: 560px) and (max-width: 767px) {
   .shot--main { aspect-ratio: 4 / 3; } .shot--side { aspect-ratio: 4 / 3; }
   .shot--main .shot__stage, .shot--side .shot__stage { left: 0; width: 100%; }
@@ -377,7 +379,8 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .shot__label { right: 16px; bottom: 16px; height: 56px; font-size: 20px; }
   .counter { gap: 24px; height: 72px; padding-left: 16px; }
   .counter__text { font-size: 22px; line-height: 30px; }
-  .search__buttons { grid-template-columns: 1fr 1fr; }
+  .search__bar { flex-direction: row; align-items: center; justify-content: space-between; padding-right: 8px; }
+  .search__buttons { min-height: 56px; }
   .search__buttons .btn { height: 56px; }
 }
 /* На телефоне место есть только для кружка с галочкой */
@@ -386,9 +389,9 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .search__shots { grid-template-columns: 776fr 384fr; grid-template-rows: 1fr 1fr; }
   .shot--main { grid-column: 1; grid-row: 1 / 3; aspect-ratio: 776 / 580; }
   .shot--side { aspect-ratio: auto; }
-  .search__bar { flex-direction: row; align-items: center; justify-content: space-between; min-height: 80px; padding: 0 8px; }
+  .search__bar { min-height: 80px; padding: 0 8px; }
   .counter { padding-left: 8px; }
-  .search__buttons { display: flex; }
+  .search__buttons { display: flex; gap: 8px; }
 }
 @media (min-width: 1248px) {
   .block--search { padding-bottom: 16px; }
@@ -697,6 +700,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 }
 
 /* ───────── Казахский: слова длиннее, поэтому подписи встают над номером ───────── */
+@media (max-width: 399px) { :lang(kk) .shot--side .place { padding-inline: 8px; font-size: 15px; } }
 :lang(kk) .plan__pills { width: min(100%, 304px); }
 :lang(kk) .answers { width: 240px; }
 @media (min-width: 992px) and (max-width: 1247px) { :lang(kk) .footer__bottom { display: grid; } }
@@ -716,4 +720,19 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .menu__sheet { transform: none; }
   .mark__pill { transition: opacity 120ms ease; }
   .counter__squares i::after { transform: none; transition: opacity 240ms ease; }
+}
+
+/* ───────── Печать и PDF ───────── */
+/* Показываем всё, даже то, до чего ещё не докрутили */
+@media print {
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  body { opacity: 1 !important; }
+  .trio__card, .plan__card, .frag, .same__card p > *, .squares i, .hero__frame, .hero__chip, .trio figcaption > .plate, .slot__empty, .plan__eye, .plan__pills span {
+    opacity: 1 !important; visibility: visible !important;
+  }
+  .trio__card, .plan__card, .frag { transform: none !important; }
+  .slot__ghost, .mark__ring { opacity: 0 !important; }
+  .plan__glass { clip-path: none !important; }
+  .trio__card, .plan__card, .same__card, .search, .pair, .fact { break-inside: avoid; }
+  h2, h3, .head { break-after: avoid; }
 }

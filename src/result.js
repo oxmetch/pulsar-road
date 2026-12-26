@@ -5,6 +5,44 @@ const SVG = 'http://www.w3.org/2000/svg'
 // Где на снимке царапина, наклейка и груз (доли ширины и высоты)
 const POINTS = [[0.405, 0.535], [0.52, 0.55], [0.677, 0.415]]
 
+// Отличаем настоящую прокрутку от остатка старой. После взмаха по тачпаду события идут
+// ещё около секунды: пока они не прервались хотя бы на 150 мс, это всё тот же взмах.
+const QUIET = 500 // столько мс после нажатия не слушаем совсем
+const PAUSE = 150
+const LEFTOVER = 1500 // дольше старый взмах не длится
+const ENOUGH = 60 // пикселей
+function onRealScroll(callback) {
+  const start = performance.now()
+  let last = start
+  let leftover = true
+  let distance = 0
+  let touchY = null
+
+  const move = (pixels) => {
+    distance += Math.abs(pixels)
+    if (distance < ENOUGH) return
+    stop()
+    callback()
+  }
+  const wheel = (e) => {
+    const now = performance.now()
+    if (now - last > PAUSE && now - start > QUIET) leftover = false
+    if (now - start > LEFTOVER) leftover = false
+    last = now
+    if (!leftover) move(e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY)
+  }
+  const touch = (e) => {
+    const y = e.touches[0].clientY
+    if (touchY !== null && performance.now() - start > QUIET) move(y - touchY)
+    touchY = y
+  }
+  const lift = () => { touchY = null }
+  const events = { wheel, touchmove: touch, touchend: lift, touchcancel: lift }
+  const stop = () => Object.entries(events).forEach(([name, fn]) => window.removeEventListener(name, fn))
+  Object.entries(events).forEach(([name, fn]) => window.addEventListener(name, fn, { passive: true }))
+  return stop
+}
+
 export function createResult() {
   const section = document.getElementById('result')
   const $ = (sel) => section.querySelector(sel)
@@ -110,15 +148,13 @@ export function createResult() {
 
     // Прокрутил сам — значит, ждать не хочет: быстро доигрываем до готового результата
     let skipped = false
-    const skip = () => {
+    const stopWatching = onRealScroll(() => {
       skipped = true
       tl.timeScale(6)
-    }
-    const events = ['wheel', 'touchmove']
-    events.forEach((name) => window.addEventListener(name, skip, { passive: true }))
+    })
 
     tl.eventCallback('onComplete', () => {
-      events.forEach((name) => window.removeEventListener(name, skip))
+      stopWatching()
       links.replaceChildren()
       gsap.set([title, score, question, photos, captions, arrows, plateTo, slot], { clearProps: 'all' })
       title.focus({ preventScroll: true })
@@ -126,7 +162,7 @@ export function createResult() {
     if (stacked) {
       tl.call(() => { if (!skipped) scrollToY(titleY(), { duration: 0.6 }) }, null, 2.3)
     }
-    scrollToY(stacked ? Math.max(0, pageTop(wait) - 16) : titleY(), { onDone: () => tl.play() })
+    scrollToY(stacked ? Math.max(0, pageTop(wait) - 16) : titleY(), { autoKill: false, onDone: () => tl.play() })
     // Начинаем чуть раньше конца прокрутки, чтобы не показывать пустой экран
     gsap.delayedCall(0.3, () => tl.play())
   }
