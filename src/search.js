@@ -1,13 +1,14 @@
 // Поиск примет: четыре отметки, приближение трёх снимков к одному месту, счётчик.
 import { gsap, ScrollTrigger, easeInOut, reduced } from './motion.js'
+import { t } from './i18n/script.js'
 
 // x, y — центр приближения; fx, fy, fw, fh — рамка. Всё в долях снимка, поэтому
 // три снимка всегда смотрят в одну и ту же точку на любой ширине экрана.
 const FEATURES = {
-  scratch: { label: 'Царапина на двери', zoom: 2.2, x: 0.425, y: 0.522, fx: 0.425, fy: 0.522, fw: 0.168, fh: 0.128 },
-  sticker: { label: 'Наклейка на кабине', zoom: 2.8, x: 0.52, y: 0.55, fx: 0.52, fy: 0.55, fw: 0.056, fh: 0.08 },
-  cargo: { label: 'Груз и тент', zoom: 2.2, x: 0.68, y: 0.42, fx: 0.677, fy: 0.415, fw: 0.15, fh: 0.24 },
-  wheel: { label: 'Колесо: не видно', zoom: 2.2, x: 0.469, y: 0.7525, fx: 0.469, fy: 0.7525, fw: 0.172, fh: 0.229, unseen: true },
+  scratch: { label: t.scratch, zoom: 2.2, x: 0.425, y: 0.522, fx: 0.425, fy: 0.522, fw: 0.168, fh: 0.128 },
+  sticker: { label: t.sticker, zoom: 2.8, x: 0.52, y: 0.55, fx: 0.52, fy: 0.55, fw: 0.056, fh: 0.08 },
+  cargo: { label: t.cargo, zoom: 2.2, x: 0.68, y: 0.42, fx: 0.677, fy: 0.415, fw: 0.15, fh: 0.24 },
+  wheel: { label: t.wheel, zoom: 2.2, x: 0.469, y: 0.7525, fx: 0.469, fy: 0.7525, fw: 0.172, fh: 0.229, unseen: true },
 }
 const TOTAL = Object.keys(FEATURES).length
 
@@ -64,12 +65,12 @@ export function initSearch({ onShowResult }) {
     })
     // Колесо всегда занимает последний квадрат: оно не найдено, а «не видно»
     squares[TOTAL - 1].classList.toggle('is-unseen', found.has('wheel'))
-    const text = `Найдено ${i} из ${TOTAL}`
+    const text = t.found(i, TOTAL)
     if (counterText.textContent !== text) counterText.textContent = text
     marks.forEach((mark) => {
       const key = mark.dataset.feature
       if (!found.has(key)) return
-      mark.setAttribute('aria-label', `${FEATURES[key].label}. Приблизить ещё раз`)
+      mark.setAttribute('aria-label', `${FEATURES[key].label}. ${t.again}`)
     })
     // А7. Кнопка появляется один раз, когда найдены две приметы
     if (i >= 2 && resultButton.hidden) {

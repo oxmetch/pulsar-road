@@ -11,7 +11,7 @@
   <meta property="og:title" content="Вес есть. Чья машина — неизвестно">
   <meta property="og:description" content="Покажем, как узнать фуру без номера по царапинам, наклейкам и грузу.">
   <meta property="og:type" content="website">
-  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale" content="{{locale}}">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/src/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/src/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -40,9 +40,12 @@
         <a href="#why">Зачем это нужно</a>
         <a href="#check">Как проверим</a>
       </nav>
-      <button class="round menu-open" type="button" aria-haspopup="dialog" aria-label="Открыть меню">
-        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
-      </button>
+      <div class="header__end">
+        <a class="lang" href="{{otherLink}}" lang="{{otherLang}}" hreflang="{{otherLang}}" aria-label="{{otherName}}">{{otherShort}}</a>
+        <button class="round menu-open" type="button" aria-haspopup="dialog" aria-label="Открыть меню">
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -54,9 +57,12 @@
             <img class="brand__logo" src="/logo.svg" width="148" height="30" alt="Pulsar.ai">
             <span class="brand__note">Весовой контроль</span>
           </div>
-          <button class="round menu-close" type="button" aria-label="Закрыть меню">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
+          <div class="header__end">
+            <a class="lang" href="{{otherLink}}" lang="{{otherLang}}" hreflang="{{otherLang}}" aria-label="{{otherName}}">{{otherShort}}</a>
+            <button class="round menu-close" type="button" aria-label="Закрыть меню">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
         </div>
       </div>
       <div class="sec menu__body">
@@ -132,7 +138,7 @@
         <div class="fines">
           <div class="fines__video">
             <p>«КазАвтоЖол» показал видео: водители снимают номера перед станцией, проезжают и ставят их обратно</p>
-            <a class="link" href="https://365info.kz/2026/12/na-trassah-kazahstana-vyyavili-362-tysyachi-peregruzov" target="_blank" rel="noopener">365info.kz, декабрь 2026</a>
+            <a class="link" href="https://365info.kz/2026/12/na-trassah-kazahstana-vyyavili-362-tysyachi-peregruzov" target="_blank" rel="noopener" hreflang="ru">365info.kz, декабрь 2026</a>
           </div>
           <div class="fines__sums">
             <div class="fine">
@@ -305,21 +311,21 @@
               <p class="fact__num">76 000</p>
               <div>
                 <p class="fact__text">предполагаемых нарушителей станции не смогли установить за 2025 год</p>
-                <p class="fact__src">Причины не названы. Депутат Екатерина Смышляева, <a class="link" href="https://astanatv.kz/ru/news/178785/" target="_blank" rel="noopener">Astana TV</a></p>
+                <p class="fact__src">Причины не названы. Депутат Екатерина Смышляева, <a class="link" href="https://astanatv.kz/ru/news/178785/" target="_blank" rel="noopener" hreflang="ru">Astana TV</a></p>
               </div>
             </div>
             <div class="fact">
               <p class="fact__num">362 328</p>
               <div>
                 <p class="fact__text">раз станции на республиканских дорогах зафиксировали лишний вес за 11 месяцев 2026 года</p>
-                <p class="fact__src">«КазАвтоЖол», <a class="link" href="https://tengrinews.kz/autoroads/nomera-snyali-peregruz-ostalsya-voditeli-bolshegruzov-615687/" target="_blank" rel="noopener">Tengri Auto</a></p>
+                <p class="fact__src">«КазАвтоЖол», <a class="link" href="https://tengrinews.kz/autoroads/nomera-snyali-peregruz-ostalsya-voditeli-bolshegruzov-615687/" target="_blank" rel="noopener" hreflang="ru">Tengri Auto</a></p>
               </div>
             </div>
             <div class="fact">
               <p class="fact__num">83</p>
               <div>
                 <p class="fact__text">весовые станции уже стоят в стране. Начать можно с одной</p>
-                <p class="fact__src">На 20 октября 2026 года, <a class="link" href="https://fbrk.kz/news/asel-zhanasova-vozglavila-ministerstvo-transporta-na-fone-problem-otrasli" target="_blank" rel="noopener">ФБРК</a></p>
+                <p class="fact__src">На 20 октября 2026 года, <a class="link" href="https://fbrk.kz/news/asel-zhanasova-vozglavila-ministerstvo-transporta-na-fone-problem-otrasli" target="_blank" rel="noopener" hreflang="ru">ФБРК</a></p>
               </div>
             </div>
           </div>

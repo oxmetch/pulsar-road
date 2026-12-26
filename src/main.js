@@ -24,3 +24,11 @@ document.addEventListener('click', (e) => {
     },
   })
 })
+
+// Смена языка: открываем другую версию на том же разделе
+document.querySelectorAll('.lang').forEach((link) =>
+  link.addEventListener('click', () => {
+    const here = [...document.querySelectorAll('main > section')].filter((s) => s.getBoundingClientRect().top <= innerHeight / 2).pop()
+    link.hash = here?.id ?? ''
+  }),
+)
