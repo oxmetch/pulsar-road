@@ -273,7 +273,6 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .trio .plate, .slot { width: 168px; height: 36px; flex-shrink: 0; }
 .slot { position: relative; display: block; }
 .slot__empty { position: absolute; inset: 0; display: grid; place-items: center; border: 1.5px dashed var(--text-3); border-radius: 6px; font-size: 16px; font-weight: 500; letter-spacing: 0; }
-.slot__ghost { position: absolute; inset: 0; opacity: 0; }
 @media (min-width: 560px) and (max-width: 767px) { .trio__photo { aspect-ratio: 16 / 10; --z: 1.25; } }
 @media (min-width: 768px) {
   .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -731,12 +730,11 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { opacity: 1 !important; }
-  .trio__card, .plan__card, .squares i, .gone > *, .hero__arrow, .hero__word, .trio figcaption > .plate, .slot__empty, .plan__eye, .plan__pills span {
+  .trio__card, .plan__card, .squares i, .gone > *, .hero__arrow, .hero__word {
     opacity: 1 !important; visibility: visible !important;
   }
   .trio__card, .plan__card { transform: none !important; }
-  .slot__ghost { opacity: 0 !important; }
-  .plan__glass, .gone__lines { clip-path: none !important; }
+  .gone__lines { clip-path: none !important; }
   .trio__card, .plan__card, .search__panel, .cell, .fact { break-inside: avoid; }
   h2, h3, .head { break-after: avoid; }
 }
