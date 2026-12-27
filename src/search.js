@@ -1,5 +1,6 @@
 // Поиск примет: проверка идёт сама, человек только смотрит. Оба снимка едут к примете,
 // вокруг неё сходятся рамки, круг между снимками заполняется и становится галочкой.
+// После четвёртой приметы видна вся фура, и проверка начинается заново.
 // Вид окна описан в style.css и зависит от data-feature и классов is-*.
 import { gsap, reduced } from './motion.js'
 import { t } from './i18n/script.js'
@@ -14,9 +15,8 @@ export function initSearch({ onShowResult }) {
   const count = $('.window__count')
   const question = $('[data-question]')
   const ring = $('.ring__fill')
-  const toggle = $('[data-toggle]') // «Пауза», «Продолжить» или «Повторить»
+  const toggle = $('[data-toggle]') // «Пауза» или «Продолжить»
   const resultButton = $('[data-show-result]')
-  const finish = $('[data-finish]') // та же кнопка внутри окна, только на телефоне
 
   const answered = new Set()
   let current = null // какая примета на снимках, null — видно всю фуру
@@ -24,7 +24,8 @@ export function initSearch({ onShowResult }) {
   let auto = true // после этой приметы сама начнётся следующая
   let held = false // нажали «Пауза»
   let seen = false // окно на экране
-  let finished = false
+
+  const allDone = () => answered.size === keys.length
 
   const setText = (el, text) => {
     if (el.textContent !== text) el.textContent = text
@@ -32,7 +33,6 @@ export function initSearch({ onShowResult }) {
 
   function render() {
     root.dataset.feature = current ?? 'all'
-    root.classList.toggle('is-finished', finished)
     rows.forEach((row) => {
       const key = row.dataset.row
       const done = answered.has(key)
@@ -46,17 +46,16 @@ export function initSearch({ onShowResult }) {
     setText(count, t.found([...answered].filter((key) => key !== HIDDEN).length, keys.length))
     const words = t.features[current]
     if (words) setText(question, answered.has(current) ? words.done : words.ask)
-    else if (finished) setText(question, t.finished)
-    const state = finished ? 'replay' : auto && !held ? 'pause' : 'play'
+    else if (allDone()) setText(question, t.finished)
+    const state = auto && !held ? 'pause' : 'play'
     toggle.dataset.toggle = state
     setText(toggle.querySelector('.toggle__label'), t[state])
-    finish.hidden = !finished
   }
 
   // Проверка стоит, пока окно не на экране или нажата «Пауза»
   const sync = () => run?.paused(!seen || held)
 
-  // ── А4–А6. Одна примета: 1,9 секунды ──
+  // ── А4–А6. Одна примета: 2,5 секунды ──
   function check(key, instant) {
     run?.kill()
     const known = answered.has(key)
@@ -73,17 +72,17 @@ export function initSearch({ onShowResult }) {
       // Снимки почти доехали: сходятся рамки и появляется круг
       .set(ring, { strokeDashoffset: known ? 0 : 1 }, instant ? 0.01 : 0.2)
       .call(() => mark(known), null, instant ? 0.01 : 0.2)
-      .call(() => root.classList.add('is-scan'), null, instant ? 0.02 : 0.46)
+      .call(() => root.classList.add('is-scan'), null, instant ? 0.02 : 0.58)
     if (!known) {
       run
-        .to(ring, { strokeDashoffset: 0, duration: 0.7, ease: 'none' }, '+=0.24')
+        .to(ring, { strokeDashoffset: 0, duration: 0.9, ease: 'none' }, '+=0.27')
         .call(() => {
           answered.add(key)
           mark(true)
           render()
         })
         // Пауза, чтобы увидеть галочку
-        .to({}, { duration: 0.5 })
+        .to({}, { duration: 0.75 })
     }
     sync()
   }
@@ -96,23 +95,27 @@ export function initSearch({ onShowResult }) {
 
   function done() {
     run = null
-    if (answered.size < keys.length) {
-      if (auto) next()
-      return
-    }
-    if (finished) return
-    finished = true
-    // В конце снимки отъезжают, и видно всю фуру
-    if (auto) showAll()
-    else render()
-    // А7. Кнопка появляется один раз, когда проверены все приметы
-    if (resultButton.hidden) {
-      resultButton.hidden = false
-      gsap.from(resultButton, { opacity: 0, y: 12, duration: 0.24, clearProps: 'all' })
-    }
+    if (allDone()) showResultButton()
+    if (!auto) return
+    if (!allDone()) return next()
+    // В конце снимки отъезжают, видно всю фуру, и через 2,2 секунды всё начинается заново
+    showAll()
+    run = gsap.delayedCall(2.2, next)
+    sync()
   }
 
-  const next = () => check(keys.find((key) => !answered.has(key)), false)
+  function next() {
+    if (allDone()) answered.clear()
+    check(keys.find((key) => !answered.has(key)), false)
+  }
+
+  // А7. Кнопка появляется один раз, после первого круга, и остаётся
+  function showResultButton() {
+    if (!resultButton.hidden) return
+    resultButton.hidden = false
+    count.setAttribute('aria-live', 'off') // второй круг программа чтения с экрана не повторяет
+    if (!reduced()) gsap.from(resultButton, { opacity: 0, y: 12, duration: 0.24, clearProps: 'all' })
+  }
 
   function showAll() {
     current = null
@@ -124,20 +127,13 @@ export function initSearch({ onShowResult }) {
   function showReady() {
     run?.kill()
     run = null
+    held = true
     keys.forEach((key) => answered.add(key))
-    finished = true
-    resultButton.hidden = false
+    showResultButton()
     showAll()
   }
 
   toggle.addEventListener('click', () => {
-    if (finished) {
-      answered.clear()
-      finished = held = false
-      auto = true
-      next()
-      return
-    }
     held = auto && !held
     auto = true
     if (!run && !held) next()
@@ -152,12 +148,10 @@ export function initSearch({ onShowResult }) {
       check(row.dataset.row, e.detail === 0 || reduced())
     }),
   )
-  ;[resultButton, finish].forEach((button) =>
-    button.addEventListener('click', (e) => {
-      e.preventDefault()
-      onShowResult()
-    }),
-  )
+  resultButton.addEventListener('click', (e) => {
+    e.preventDefault()
+    onShowResult()
+  })
 
   window.addEventListener('beforeprint', showReady)
   if (reduced()) {
@@ -174,7 +168,7 @@ export function initSearch({ onShowResult }) {
       seen = entry.isIntersecting
       if (seen && !started) {
         started = true
-        if (!run && !finished) run = gsap.delayedCall(0.5, next)
+        if (!run && !held) run = gsap.delayedCall(0.5, next)
       }
       sync()
     },

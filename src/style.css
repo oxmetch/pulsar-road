@@ -298,8 +298,8 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .search { display: grid; gap: var(--gap) 0; padding-block: var(--top) 16px; }
 .search > * { min-width: 0; }
 .search__panel { margin-inline: 8px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); }
-/* На телефоне кнопка результата стоит внутри окна */
-.search__next { display: none; }
+/* Место под кнопку есть всегда, поэтому страница не прыгает */
+.search__next { display: grid; min-height: 56px; margin: -8px var(--pad) 8px; }
 .window { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
 /* Телефон: приметы стоят в ряд, название читается под снимками */
 .window__list { display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 8px 0; }
@@ -328,10 +328,10 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .search[data-feature='all'] { --cx: .485; --cy: .505; --s: var(--far); --fw: 0; --fr: 1; }
 .window__shots { --z: 2.36; position: relative; display: grid; gap: 8px; padding: 8px; }
 .shot { position: relative; height: 168px; overflow: hidden; border-radius: var(--r-sm); background: #cfd6da; }
-.shot__stage { position: absolute; left: 50%; top: 50%; width: calc(var(--z) * 100%); aspect-ratio: 4 / 3; transform-origin: 0 0; transform: scale(var(--s)) translate(calc(var(--cx) * -100%), calc(var(--cy) * -100%)); transition: transform 560ms cubic-bezier(0.4, 0, 0.1, 1); }
+.shot__stage { position: absolute; left: 50%; top: 50%; width: calc(var(--z) * 100%); aspect-ratio: 4 / 3; transform-origin: 0 0; transform: scale(var(--s)) translate(calc(var(--cx) * -100%), calc(var(--cy) * -100%)); transition: transform 700ms cubic-bezier(0.4, 0, 0.1, 1); }
 .shot__stage img { width: 100%; height: 100%; }
 .shot__frame { left: 50%; top: 50%; width: calc(var(--fw) * var(--z) * var(--s) * 100%); aspect-ratio: var(--fr); transform: translate(-50%, -50%) scale(1.25); opacity: 0; transition: opacity 120ms ease, transform 0s 120ms; }
-.search.is-scan .shot__frame { opacity: 1; transform: translate(-50%, -50%); transition: opacity 200ms ease, transform 300ms var(--ease-out); }
+.search.is-scan .shot__frame { opacity: 1; transform: translate(-50%, -50%); transition: opacity 240ms ease, transform 400ms var(--ease-out); }
 .place { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; height: 32px; padding-inline: 16px; border-radius: 999px; background: var(--surface); font-size: 16px; font-weight: 500; white-space: nowrap; }
 .search.is-unseen .shot:nth-child(2) .shot__frame { --c: #fff; }
 /* Круг между снимками: заполняется, потом галочка или «?» */
@@ -357,13 +357,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .toggle svg { stroke-width: 2.4; }
 .toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .toggle path { display: none; }
-.toggle[data-toggle='pause'] .toggle__pause, .toggle[data-toggle='play'] .toggle__play, .toggle[data-toggle='replay'] .toggle__replay { display: inline; }
-@media (max-width: 767px) {
-  .search.is-finished .window__ask { padding-left: 8px; }
-  .search.is-finished .window__ask p { display: none; }
-  .search.is-finished .window__buttons, .search.is-finished [data-finish] { flex: 1; }
-  [data-finish] { padding-inline: 12px; }
-}
+.toggle[data-toggle='pause'] .toggle__pause, .toggle[data-toggle='play'] .toggle__play { display: inline; }
 .window__count { order: 1; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 18px; line-height: 24px; font-variant-numeric: tabular-nums; }
 /* Снимки друг над другом: рамка колеса ниже карточки, вторая подпись не касается круга */
 @media (max-width: 559px) {
@@ -378,8 +372,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 @media (min-width: 768px) {
   .search { --far: .72; grid-template-columns: 1fr auto; align-items: end; padding-bottom: var(--inset); }
   .search__panel { grid-row: 2; grid-column: 1 / -1; margin-inline: var(--inset); padding: 16px; }
-  /* Место под кнопку есть всегда, поэтому страница не прыгает */
-  .search__next { display: grid; grid-area: 1 / 2; min-height: 56px; margin: 0 var(--pad) 0 0; }
+  .search__next { grid-area: 1 / 2; margin: 0 var(--pad) 0 0; }
   .window { grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: auto 80px; }
   .window__list { grid-template-columns: none; align-content: start; gap: 8px; padding: 12px; }
   .row { display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 12px; }
@@ -389,7 +382,6 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .window__shots, .window__ask { border-left: 1px solid var(--line); }
   .window__shots { --z: 3.3; grid-area: 1 / 2; padding: 12px; }
   .shot { height: 320px; }
-  [data-finish] { display: none; }
   .place { left: 12px; top: 12px; height: 40px; font-size: 18px; }
   .window__ask { grid-area: 2 / 2; min-height: 0; padding: 0 16px 0 24px; border-top: 1px solid var(--line); }
   .window__ask p { font-size: 20px; }
