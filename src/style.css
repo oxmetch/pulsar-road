@@ -35,6 +35,7 @@
   --gutter: 16px;
   --pad: 16px;
   --inset: 8px;
+  --hdr: 65px; /* шапка вместе с линией */
   --top: 64px;
   --gap: 24px;
 }
@@ -42,7 +43,7 @@
   :root { --pad: 24px; --top: 80px; --gap: 32px; }
 }
 @media (min-width: 992px) {
-  :root { --gutter: 24px; --pad: 32px; --inset: 16px; --top: 96px; --gap: 40px; }
+  :root { --gutter: 24px; --pad: 32px; --inset: 16px; --hdr: 69px; --top: 96px; --gap: 40px; }
 }
 @media (min-width: 1248px) {
   :root { --pad: 40px; --inset: 16px; --top: 112px; --gap: 48px; }
@@ -73,7 +74,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 h2[tabindex]:focus-visible, main:focus-visible, section:focus-visible { outline: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
-.skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 16px 24px; border-radius: 999px; background: var(--text); color: #fff; }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 50; padding: 16px 24px; border-radius: 999px; background: var(--text); color: #fff; }
 .skip:focus { top: 8px; }
 
 .sec { padding-inline: var(--gutter); border-bottom: 1px solid var(--line); }
@@ -145,6 +146,16 @@ h2 { font-size: 32px; line-height: 38px; letter-spacing: -0.035em; text-wrap: ba
 }
 
 /* ───────── Шапка и меню ───────── */
+/* Липкая шапка. Прячет и возвращает её header.js, на телефоне и планшете она всегда на месте.
+   Там фон сплошной, а ::before закрывает зазор над шапкой, когда страницу тянут вниз */
+body > .header { position: sticky; top: 0; z-index: 40; background: var(--bg); }
+body > .header::before { content: ''; position: absolute; inset: auto 0 100%; height: 160px; background: inherit; pointer-events: none; }
+/* Ссылка на раздел: первая строка раздела встаёт на 32 px ниже шапки */
+main > section[id] { scroll-margin-top: calc(var(--hdr) + 32px - var(--top)); }
+@media (min-width: 992px) {
+  body > .header { background: rgb(253 253 253 / .88); -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px); }
+  body > .header::before { display: none; }
+}
 .header__row { display: flex; align-items: center; justify-content: space-between; height: 64px; padding-inline: var(--pad); }
 .brand { display: flex; align-items: center; gap: 8px; }
 .brand__logo { width: 108px; }
@@ -740,6 +751,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
     opacity: 1 !important; visibility: visible !important;
   }
   .trio__card, .plan__card { transform: none !important; }
+  body > .header { position: static; transform: none !important; }
   .odo__ph { visibility: visible; }
   .odo__strip { display: none; }
   .gone__lines { clip-path: none !important; }

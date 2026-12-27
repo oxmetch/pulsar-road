@@ -6,8 +6,7 @@ const common = {
   phone: '+7 (705) 553-36-36',
   phoneLink: `tel:+${phoneDigits}`,
   whatsappLink: `https://wa.me/${phoneDigits}`,
-  // Имя в Telegram не подтверждено, поэтому ссылка ведёт на номер телефона
-  telegramLink: `https://t.me/+${phoneDigits}`,
+  telegramLink: 'https://t.me/pulsar_a',
   year: '2026',
 }
 

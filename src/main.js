@@ -1,10 +1,12 @@
-import { scrollToY, pageTop } from './motion.js'
+import { scrollToY, anchorY } from './motion.js'
 import { initReveal } from './reveal.js'
 import { initSearch } from './search.js'
 import { createResult } from './result.js'
 import { initMenu } from './menu.js'
+import { initHeader } from './header.js'
 
 initMenu()
+initHeader()
 initSearch({ onShowResult: createResult().show })
 initReveal()
 window.motionReady = true
@@ -17,7 +19,7 @@ document.addEventListener('click', (e) => {
   if (!target) return
   e.preventDefault()
   history.pushState(null, '', link.hash)
-  scrollToY(pageTop(target), {
+  scrollToY(anchorY(target), {
     instant: e.detail === 0, // нажатие с клавиатуры
     onDone: () => {
       if (!target.hasAttribute('tabindex')) target.tabIndex = -1

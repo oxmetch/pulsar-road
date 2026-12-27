@@ -83,6 +83,8 @@ export function scrollToY(y, { duration = 0.6, instant = false, autoKill = true,
   })
 }
 
-export const pageTop = (el) => el.getBoundingClientRect().top + window.scrollY
+// Куда ехать по ссылке. Место под шапку задано в стилях: scroll-margin-top
+export const anchorY = (el) =>
+  Math.max(0, el.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(el).scrollMarginTop))
 
 export { gsap, ScrollTrigger }

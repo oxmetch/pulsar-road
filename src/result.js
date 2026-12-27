@@ -1,5 +1,5 @@
 // А8. Главный момент: система связывает два снимка. 2,7 секунды, один раз.
-import { gsap, ScrollTrigger, easeInOut, reduced, scrollToY, pageTop, whenSeen } from './motion.js'
+import { gsap, ScrollTrigger, easeInOut, reduced, scrollToY, anchorY, whenSeen } from './motion.js'
 import { t } from './i18n/script.js'
 
 // Отличаем настоящую прокрутку от остатка старой. После взмаха по тачпаду события идут
@@ -44,7 +44,6 @@ export function createResult() {
   const section = document.getElementById('result')
   const $ = (sel) => section.querySelector(sel)
   const $$ = (sel) => gsap.utils.toArray(sel, section)
-  const verdict = $('.verdict')
   const title = $('.verdict__title')
   const wait = $('.verdict__wait')
   const cells = $$('.cell')
@@ -88,7 +87,7 @@ export function createResult() {
       .fromTo(title, { autoAlpha: 0, y: 12 }, { autoAlpha: 1, y: 0, duration: 0.35, immediateRender: false }, end + 0.1)
   }
 
-  const titleY = () => Math.max(0, pageTop(verdict) + parseFloat(getComputedStyle(verdict).paddingTop) - 32)
+  const titleY = () => anchorY(section)
 
   function show() {
     if (played || reduced()) {
