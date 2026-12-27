@@ -159,31 +159,30 @@
 
     <!-- 3 · Поиск примет -->
     <section class="sec" id="search" aria-labelledby="h-search">
-      <div class="col search" data-feature="scratch">
+      <div class="col search" data-feature="all">
         <div class="head">
           <p class="eyebrow">Поиск примет</p>
-          <h2 id="h-search">Найдите хотя бы<br>две приметы</h2>
+          <h2 id="h-search">ИИ сравнивает<br>два снимка</h2>
         </div>
         <div class="search__panel">
           <div class="window">
             <ul class="window__list">
-                <li><button class="row is-current" type="button" data-row="scratch" aria-current="true"><span class="row__pic"><img src="/img/scratch-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Царапина</span><span class="row__state">Сравниваем</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
-                <li><button class="row" type="button" data-row="sticker"><span class="row__pic"><img src="/img/sticker-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Наклейка</span><span class="row__state">Не открыта</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
-                <li><button class="row" type="button" data-row="cargo"><span class="row__pic"><img src="/img/cargo-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Груз и тент</span><span class="row__state">Не открыта</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
-                <li><button class="row" type="button" data-row="wheel"><span class="row__pic"><img src="/img/wheel-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Колесо</span><span class="row__state">Не открыта</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
+                <li><button class="row" type="button" data-row="scratch"><span class="row__pic"><img src="/img/scratch-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Царапина</span><span class="row__state">В очереди</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
+                <li><button class="row" type="button" data-row="sticker"><span class="row__pic"><img src="/img/sticker-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Наклейка</span><span class="row__state">В очереди</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
+                <li><button class="row" type="button" data-row="cargo"><span class="row__pic"><img src="/img/cargo-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Груз и тент</span><span class="row__state">В очереди</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
+                <li><button class="row" type="button" data-row="wheel"><span class="row__pic"><img src="/img/wheel-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Колесо</span><span class="row__state">В очереди</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
             </ul>
             <p class="window__count" role="status">Найдено 0 из 4</p>
             <div class="window__shots">
                 <div class="shot"><div class="shot__stage"><img src="/img/before-1200.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w, /img/before-2400.webp 2400w" sizes="1300px" width="2400" height="1800" loading="lazy" alt="КамАЗ до арки, номер на месте"></div><span class="corners corners--brand shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="place">До арки</span></div>
                 <div class="shot"><div class="shot__stage"><img src="/img/under-1200.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w, /img/under-1800.webp 1800w, /img/under-2400.webp 2400w" sizes="1300px" width="2400" height="1800" loading="lazy" alt="КамАЗ под аркой, номера нет"></div><span class="corners corners--brand shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="place">Под аркой</span></div>
-                <span class="seam" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 22 22"><path d="M4 11.5l4.5 4.5L18 6"/></svg><i class="unknown">?</i></span>
+                <span class="seam" aria-hidden="true"><svg class="ring" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><circle class="ring__fill" cx="16" cy="16" r="13" pathLength="1"/></svg><svg class="tick" width="24" height="24" viewBox="0 0 22 22"><path d="M4 11.5l4.5 4.5L18 6"/></svg><i class="unknown">?</i></span>
             </div>
             <div class="window__ask">
-              <p data-question>Царапина та же?</p>
+              <p data-question>Начинаем проверку</p>
               <div class="window__buttons">
-                <button class="pill pill--soft" type="button" data-no>Нет, другая</button>
-                <button class="pill" type="button" data-yes>Да, та же</button>
                 <button class="pill pill--dark" type="button" data-finish hidden>Показать результат</button>
+                <button class="pill toggle" type="button" data-toggle="pause"><span class="toggle__label">Пауза</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="toggle__pause" d="M8 5v14M16 5v14"/><path class="toggle__play" d="M8 5l11 7-11 7z"/><path class="toggle__replay" d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 3.5v5h5"/></svg></button>
               </div>
             </div>
           </div>

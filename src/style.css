@@ -295,13 +295,13 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 @media (hover: hover) and (pointer: fine) { .pill:hover, .row:not(.is-current):hover { background: var(--panel); } .pill--dark:hover { background: #2b2f33; } }
 
 /* ───────── 3 · Поиск примет: окно ───────── */
-.search { display: grid; gap: var(--gap) 0; padding-block: var(--top) 8px; }
+.search { display: grid; gap: var(--gap) 0; padding-block: var(--top) 16px; }
 .search > * { min-width: 0; }
 .search__panel { margin-inline: 8px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); }
-/* Место под кнопку есть всегда, поэтому страница не прыгает */
-.search__next { display: grid; min-height: 56px; margin: -8px var(--pad) 16px; }
-.window { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
-/* Телефон: приметы стоят в ряд, название читается в вопросе */
+/* На телефоне кнопка результата стоит внутри окна */
+.search__next { display: none; }
+.window { display: grid; grid-template-columns: minmax(0, 1fr); overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+/* Телефон: приметы стоят в ряд, название читается под снимками */
 .window__list { display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 8px 0; }
 .row { position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; padding: 8px 0; border-radius: var(--r-sm); text-align: left; transition: background-color 200ms ease; }
 .row.is-current { background: var(--panel); }
@@ -323,35 +323,64 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .search[data-feature='sticker'] { --cx: .52; --cy: .55; --s: 2; --fw: .062; --fr: .93; }
 .search[data-feature='cargo'] { --cx: .678; --cy: .409; --s: 1; --fw: .15; --fr: .83; }
 .search[data-feature='wheel'] { --cx: .471; --cy: .746; --s: 1.4; --fw: .17; --fr: 1; }
+/* Вся фура: до проверки и после неё. --far подобран так, чтобы снимок закрывал карточку */
+.search { --far: .46; }
+.search[data-feature='all'] { --cx: .485; --cy: .505; --s: var(--far); --fw: 0; --fr: 1; }
 .window__shots { --z: 2.36; position: relative; display: grid; gap: 8px; padding: 8px; }
 .shot { position: relative; height: 168px; overflow: hidden; border-radius: var(--r-sm); background: #cfd6da; }
 .shot__stage { position: absolute; left: 50%; top: 50%; width: calc(var(--z) * 100%); aspect-ratio: 4 / 3; transform-origin: 0 0; transform: scale(var(--s)) translate(calc(var(--cx) * -100%), calc(var(--cy) * -100%)); transition: transform 560ms cubic-bezier(0.4, 0, 0.1, 1); }
 .shot__stage img { width: 100%; height: 100%; }
 .shot__frame { left: 50%; top: 50%; width: calc(var(--fw) * var(--z) * var(--s) * 100%); aspect-ratio: var(--fr); transform: translate(-50%, -50%) scale(1.25); opacity: 0; transition: opacity 120ms ease, transform 0s 120ms; }
-.search.is-hint .shot__frame { opacity: 1; transform: translate(-50%, -50%); transition: opacity 200ms ease, transform 300ms var(--ease-out); }
+.search.is-scan .shot__frame { opacity: 1; transform: translate(-50%, -50%); transition: opacity 200ms ease, transform 300ms var(--ease-out); }
 .place { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; height: 32px; padding-inline: 16px; border-radius: 999px; background: var(--surface); font-size: 16px; font-weight: 500; white-space: nowrap; }
-.seam { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px var(--surface); opacity: 0; transform: scale(0.8); transition: opacity 120ms ease, transform 120ms ease; }
-.seam svg { stroke-width: 2.5; }
-.seam > .unknown, .search.is-unseen .seam > svg { display: none; }
+.search.is-unseen .shot:nth-child(2) .shot__frame { --c: #fff; }
+/* Круг между снимками: заполняется, потом галочка или «?» */
+.seam { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 4px var(--surface); opacity: 0; transform: scale(0.8); transition: opacity 120ms ease, transform 120ms ease; }
+.search.is-scan .seam { opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out), background-color 160ms ease; }
+.seam > * { grid-area: 1 / 1; }
+.ring { transform: rotate(-90deg); }
+.ring circle { fill: none; stroke: var(--line); stroke-width: 4; }
+.ring .ring__fill { stroke: var(--brand); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.tick { stroke-width: 2.5; opacity: 0; transform: scale(0.6); }
+.seam > .unknown, .search.is-answered .ring, .search.is-unseen .tick { display: none; }
+.search.is-answered .seam { background: var(--brand); }
+.search.is-answered .tick { opacity: 1; transform: none; transition: opacity 160ms var(--ease-out), transform 240ms var(--ease-out); }
 .search.is-unseen .seam { background: var(--surface); }
 .search.is-unseen .seam > .unknown { display: flex; }
-.search.is-answered .seam { opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out); }
 .search.is-instant * { transition: none !important; }
 
-.window__ask { display: grid; align-content: start; gap: 8px; min-height: 120px; padding: 8px 16px 16px; }
-.window__ask p { min-height: 32px; font-size: 20px; line-height: 32px; letter-spacing: -0.01em; }
+.window__ask { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; padding: 0 8px 8px 16px; }
+.window__ask p { flex: 1; font-size: 18px; line-height: 24px; letter-spacing: -0.01em; }
 .window__buttons { display: flex; gap: 8px; }
-.window__buttons .pill { flex: 1; padding-inline: 8px; }
+/* До 992 на кнопке только значок, подпись слышна в программе чтения с экрана */
+.toggle { gap: 8px; width: 48px; padding: 0; flex-shrink: 0; }
+.toggle svg { stroke-width: 2.4; }
+.toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.toggle path { display: none; }
+.toggle[data-toggle='pause'] .toggle__pause, .toggle[data-toggle='play'] .toggle__play, .toggle[data-toggle='replay'] .toggle__replay { display: inline; }
+@media (max-width: 767px) {
+  .search.is-finished .window__ask { padding-left: 8px; }
+  .search.is-finished .window__ask p { display: none; }
+  .search.is-finished .window__buttons, .search.is-finished [data-finish] { flex: 1; }
+  [data-finish] { padding-inline: 12px; }
+}
 .window__count { order: 1; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 18px; line-height: 24px; font-variant-numeric: tabular-nums; }
+/* Снимки друг над другом: рамка колеса ниже карточки, вторая подпись не касается круга */
+@media (max-width: 559px) {
+  .search[data-feature='wheel'] { --fw: .125; }
+  .shot:nth-child(2) .place { top: auto; bottom: 8px; }
+}
 @media (min-width: 560px) {
+  .search { --far: .66; }
   .window__shots { --z: 2.77; grid-template-columns: 1fr 1fr; }
   .shot { height: 304px; }
 }
 @media (min-width: 768px) {
-  .search { grid-template-columns: 1fr auto; align-items: end; padding-bottom: var(--inset); }
+  .search { --far: .72; grid-template-columns: 1fr auto; align-items: end; padding-bottom: var(--inset); }
   .search__panel { grid-row: 2; grid-column: 1 / -1; margin-inline: var(--inset); padding: 16px; }
-  .search__next { grid-area: 1 / 2; margin: 0 var(--pad) 0 0; }
-  .window { grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: auto auto; }
+  /* Место под кнопку есть всегда, поэтому страница не прыгает */
+  .search__next { display: grid; grid-area: 1 / 2; min-height: 56px; margin: 0 var(--pad) 0 0; }
+  .window { grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: auto 80px; }
   .window__list { grid-template-columns: none; align-content: start; gap: 8px; padding: 12px; }
   .row { display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 12px; }
   .row__pic { flex-shrink: 0; }
@@ -362,24 +391,24 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .shot { height: 320px; }
   [data-finish] { display: none; }
   .place { left: 12px; top: 12px; height: 40px; font-size: 18px; }
-  .window__ask { grid-area: 2 / 2; min-height: 128px; padding: 16px; border-top: 1px solid var(--line); }
+  .window__ask { grid-area: 2 / 2; min-height: 0; padding: 0 16px 0 24px; border-top: 1px solid var(--line); }
+  .window__ask p { font-size: 20px; }
 }
 @media (min-width: 992px) {
-  .window { grid-template-columns: 296px minmax(0, 1fr); grid-template-rows: auto 80px; }
+  .search { --far: .7; }
+  .window { grid-template-columns: 296px minmax(0, 1fr); }
   .window__shots { --z: 2.77; }
   .shot { height: 384px; }
-  .window__ask { display: flex; align-items: center; justify-content: space-between; min-height: 0; padding: 0 16px 0 24px; }
-  .window__buttons .pill { flex: none; padding-inline: 24px; }
+  .toggle { width: auto; padding-inline: 24px; }
+  .toggle__label { position: static; width: auto; height: auto; clip-path: none; }
 }
 @media (min-width: 1248px) {
+  .search { --far: .62; }
   .search__panel { padding: 24px; }
   .window { grid-template-columns: 360px minmax(0, 1fr); }
   .shot { height: 424px; }
   .window__ask p { font-size: 22px; }
 }
-
-/* На телефоне последний шаг стоит прямо в окне, вторая такая же кнопка снизу не нужна */
-@media (max-width: 767px) { .search.is-finished .search__next { visibility: hidden; } }
 
 /* ───────── 4 · Результат: три ячейки ───────── */
 .verdict { position: relative; justify-items: center; padding-block: var(--top) 40px; text-align: center; }

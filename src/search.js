@@ -1,7 +1,10 @@
-// Поиск примет: окно со списком. Слева приметы, справа два снимка смотрят в одно место,
-// под ними вопрос. Вид окна описан в style.css и зависит от data-feature и классов is-*.
+// Поиск примет: проверка идёт сама, человек только смотрит. Оба снимка едут к примете,
+// вокруг неё сходятся рамки, круг между снимками заполняется и становится галочкой.
+// Вид окна описан в style.css и зависит от data-feature и классов is-*.
 import { gsap, reduced } from './motion.js'
 import { t } from './i18n/script.js'
+
+const HIDDEN = 'wheel' // колесо под аркой закрыто: посмотрели, но не нашли
 
 export function initSearch({ onShowResult }) {
   const root = document.querySelector('.search')
@@ -10,104 +13,171 @@ export function initSearch({ onShowResult }) {
   const keys = rows.map((row) => row.dataset.row)
   const count = $('.window__count')
   const question = $('[data-question]')
-  const buttons = $('.window__buttons')
-  const yes = $('[data-yes]')
-  const no = $('[data-no]')
+  const ring = $('.ring__fill')
+  const toggle = $('[data-toggle]') // «Пауза», «Продолжить» или «Повторить»
   const resultButton = $('[data-show-result]')
   const finish = $('[data-finish]') // та же кнопка внутри окна, только на телефоне
 
   const answered = new Set()
-  let current = keys[0]
-  let next = null // отложенный переход к следующей примете
+  let current = null // какая примета на снимках, null — видно всю фуру
+  let run = null // проверка, которая идёт сейчас
+  let auto = true // после этой приметы сама начнётся следующая
+  let held = false // нажали «Пауза»
+  let seen = false // окно на экране
+  let finished = false
 
   const setText = (el, text) => {
     if (el.textContent !== text) el.textContent = text
   }
 
   function render() {
-    const words = t.features[current]
-    const done = answered.has(current)
-    const all = answered.size === keys.length
-    root.dataset.feature = current
-    root.classList.toggle('is-answered', done)
-    root.classList.toggle('is-unseen', current === 'wheel')
+    root.dataset.feature = current ?? 'all'
+    root.classList.toggle('is-finished', finished)
     rows.forEach((row) => {
       const key = row.dataset.row
-      const isDone = answered.has(key)
+      const done = answered.has(key)
       row.classList.toggle('is-current', key === current)
-      row.classList.toggle('is-found', isDone && key !== 'wheel')
-      row.classList.toggle('is-unseen', isDone && key === 'wheel')
+      row.classList.toggle('is-found', done && key !== HIDDEN)
+      row.classList.toggle('is-unseen', done && key === HIDDEN)
       if (key === current) row.setAttribute('aria-current', 'true')
       else row.removeAttribute('aria-current')
-      setText(row.querySelector('.row__state'), isDone ? t.features[key].done : key === current ? t.comparing : t.closed)
+      setText(row.querySelector('.row__state'), done ? t.features[key].state : key === current ? t.comparing : t.queued)
     })
-    // Колесо под аркой закрыто: посмотрели, но не нашли
-    const found = [...answered].filter((key) => key !== 'wheel').length
-    setText(count, t.found(found, keys.length))
-    setText(question, done ? (all ? t.finished : words.done) : root.classList.contains('is-hint') ? t.look : words.ask)
-    root.classList.toggle('is-finished', done && all)
-    finish.hidden = !(done && all)
-    buttons.style.visibility = done && !all ? 'hidden' : ''
-    yes.hidden = done && all
-    no.hidden = !words.no || (done && all)
-    if (words.no) setText(no, words.no)
-    setText(yes, words.yes)
-    // А7. Кнопка появляется один раз, когда найдены две приметы
-    if (found >= 2 && resultButton.hidden) {
-      resultButton.hidden = false
-      gsap.from(resultButton, { opacity: 0, y: reduced() ? 0 : 12, duration: 0.24, clearProps: 'all' })
-    }
+    setText(count, t.found([...answered].filter((key) => key !== HIDDEN).length, keys.length))
+    const words = t.features[current]
+    if (words) setText(question, answered.has(current) ? words.done : words.ask)
+    else if (finished) setText(question, t.finished)
+    const state = finished ? 'replay' : auto && !held ? 'pause' : 'play'
+    toggle.dataset.toggle = state
+    setText(toggle.querySelector('.toggle__label'), t[state])
+    finish.hidden = !finished
   }
 
-  // ── А5. Оба снимка вместе переезжают к выбранной примете ──
-  function open(key, instant) {
-    next?.kill()
-    next = null
+  // Проверка стоит, пока окно не на экране или нажата «Пауза»
+  const sync = () => run?.paused(!seen || held)
+
+  // ── А4–А6. Одна примета: 1,9 секунды ──
+  function check(key, instant) {
+    run?.kill()
+    const known = answered.has(key)
     current = key
-    root.classList.remove('is-hint')
-    root.classList.toggle('is-instant', instant) // клавиатура: сразу готовый вид
+    root.classList.remove('is-scan')
+    root.classList.toggle('is-instant', instant) // клавиатура: снимки сразу на месте
     render()
     if (instant) {
       root.offsetWidth
       root.classList.remove('is-instant')
     }
+    run = gsap
+      .timeline({ onComplete: done })
+      // Снимки почти доехали: сходятся рамки и появляется круг
+      .set(ring, { strokeDashoffset: known ? 0 : 1 }, instant ? 0.01 : 0.2)
+      .call(() => mark(known), null, instant ? 0.01 : 0.2)
+      .call(() => root.classList.add('is-scan'), null, instant ? 0.02 : 0.46)
+    if (!known) {
+      run
+        .to(ring, { strokeDashoffset: 0, duration: 0.7, ease: 'none' }, '+=0.24')
+        .call(() => {
+          answered.add(key)
+          mark(true)
+          render()
+        })
+        // Пауза, чтобы увидеть галочку
+        .to({}, { duration: 0.5 })
+    }
+    sync()
   }
 
-  yes.addEventListener('click', (e) => {
-    if (next || answered.has(current)) return
-    const instant = e.detail === 0
-    answered.add(current)
-    root.classList.remove('is-hint')
-    render()
-    const from = keys.indexOf(current)
-    const following = [...keys.slice(from + 1), ...keys.slice(0, from)].find((key) => !answered.has(key))
-    if (!following) {
-      // Отвечать больше не на что: с клавиатуры следующий шаг — результат
-      if (instant) (finish.offsetParent ? finish : resultButton).focus({ preventScroll: true })
+  // Что показывает круг: заполняется, галочка или «?»
+  function mark(isDone) {
+    root.classList.toggle('is-answered', isDone)
+    root.classList.toggle('is-unseen', isDone && current === HIDDEN)
+  }
+
+  function done() {
+    run = null
+    if (answered.size < keys.length) {
+      if (auto) next()
       return
     }
-    // Пауза, чтобы увидеть галочку между снимками
-    next = gsap.delayedCall(instant ? 0.3 : 0.7, () => {
-      const keepFocus = document.activeElement === document.body || document.activeElement === yes
-      open(following, instant)
-      if (instant && keepFocus) yes.focus({ preventScroll: true })
-    })
-  })
+    if (finished) return
+    finished = true
+    // В конце снимки отъезжают, и видно всю фуру
+    if (auto) showAll()
+    else render()
+    // А7. Кнопка появляется один раз, когда проверены все приметы
+    if (resultButton.hidden) {
+      resultButton.hidden = false
+      gsap.from(resultButton, { opacity: 0, y: 12, duration: 0.24, clearProps: 'all' })
+    }
+  }
 
-  // «Нет»: показываем рамкой, какое место сравнить
-  no.addEventListener('click', () => {
-    if (next || answered.has(current)) return
-    root.classList.remove('is-hint')
-    root.offsetWidth // рамка сходится заново при каждом нажатии
-    root.classList.add('is-hint')
+  const next = () => check(keys.find((key) => !answered.has(key)), false)
+
+  function showAll() {
+    current = null
+    root.classList.remove('is-scan')
+    render()
+  }
+
+  // Готовый вид без проверки: меньше движения или печать
+  function showReady() {
+    run?.kill()
+    run = null
+    keys.forEach((key) => answered.add(key))
+    finished = true
+    resultButton.hidden = false
+    showAll()
+  }
+
+  toggle.addEventListener('click', () => {
+    if (finished) {
+      answered.clear()
+      finished = held = false
+      auto = true
+      next()
+      return
+    }
+    held = auto && !held
+    auto = true
+    if (!run && !held) next()
+    sync()
     render()
   })
 
-  rows.forEach((row) => row.addEventListener('click', (e) => open(row.dataset.row, e.detail === 0)))
+  // Нажали на строку: показываем эту примету и дальше сами не едем
+  rows.forEach((row) =>
+    row.addEventListener('click', (e) => {
+      auto = held = false
+      check(row.dataset.row, e.detail === 0 || reduced())
+    }),
+  )
   ;[resultButton, finish].forEach((button) =>
     button.addEventListener('click', (e) => {
       e.preventDefault()
       onShowResult()
     }),
   )
+
+  window.addEventListener('beforeprint', showReady)
+  if (reduced()) {
+    seen = true
+    toggle.hidden = true
+    showReady()
+    return
+  }
+
+  // Начинаем сами, когда видна почти половина окна. Ушли с блока — проверка ждёт
+  let started = false
+  new IntersectionObserver(
+    ([entry]) => {
+      seen = entry.isIntersecting
+      if (seen && !started) {
+        started = true
+        if (!run && !finished) run = gsap.delayedCall(0.5, next)
+      }
+      sync()
+    },
+    { threshold: 0.4 },
+  ).observe($('.window'))
 }
