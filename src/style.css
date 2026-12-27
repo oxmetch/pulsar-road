@@ -21,6 +21,7 @@
   --brand-soft: #ecfeff;
   --on-brand: #083344;
   --unknown: #b45309;
+  --alarm: #ff3b30;
 
   --r-sm: 12px;
   --r-md: 16px;
@@ -108,6 +109,15 @@ h2 { font-size: 32px; line-height: 38px; letter-spacing: -0.035em; text-wrap: ba
 .corners i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 var(--t) var(--t); border-bottom-left-radius: var(--r); }
 .corners--brand { --c: var(--brand); }
 
+/* Номера нет: красные линии на пустом месте номера и красные уголки вокруг.
+   Стоит внутри снимка, поэтому размер и место в долях снимка */
+.gone { --step: 6px; --w: 2px; position: absolute; transform: translate(-50%, -50%); }
+.gone .corners { --c: var(--alarm); inset: 0; }
+.gone__lines { position: absolute; background: repeating-linear-gradient(135deg, var(--alarm) 0 var(--w), #2a343a calc(var(--w) + .5px) calc(var(--step) - .5px), var(--alarm) var(--step)); }
+.gone--side { --step: 4px; --w: 1.5px; left: 21.65%; top: 74.28%; width: 7.1%; aspect-ratio: 168 / 86; transform: translate(-50%, -50%) skewY(5deg); }
+.gone--side .gone__lines { inset: 26% 19.5%; }
+.gone--side .corners { --t: 2px; --l: 27%; --r: 4px; }
+
 .plate { border-radius: 5px; box-shadow: 0 1px 2px #0000003d; }
 .unknown { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: 2px dashed var(--unknown); color: var(--unknown); font-size: 16px; line-height: 1; font-weight: 600; font-style: normal; flex-shrink: 0; }
 
@@ -191,9 +201,12 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .hero__photo .crop { border-radius: var(--r-md); }
 .hero__arch { --z: 1.541; --cx: .517; --cy: .281; aspect-ratio: 340 / 184; }
 .hero__bumper { --z: 1.315; --cx: .5; --cy: .623; aspect-ratio: 340 / 160; }
-/* 59.2% — нижний край места номера на снимке бампера */
-.hero__mark { position: absolute; left: 50%; top: calc(59.2% + 8px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; color: #fff; font-size: 18px; line-height: 24px; font-weight: 500; white-space: nowrap; }
-.hero__arrow { width: 20px; height: 14px; fill: var(--brand); stroke: var(--brand); }
+/* 55.2% — середина места номера на снимке бампера, 62.9% — нижний край красных уголков */
+.hero__gone { left: 50%; top: 55.2%; width: 21.9%; aspect-ratio: 199 / 70; }
+.hero__gone .gone__lines { inset: 21.4% 8.5%; }
+.hero__gone .corners { --t: 2.5px; --l: 12%; }
+.hero__mark { position: absolute; left: 50%; top: calc(62.9% + 2px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; color: #fff; font-size: 18px; line-height: 24px; font-weight: 500; white-space: nowrap; }
+.hero__arrow { width: 20px; height: 14px; fill: var(--alarm); stroke: var(--alarm); }
 .steps-art { --s: 28px; position: absolute; right: 0; top: 0; width: calc(var(--s) * 3); height: calc(var(--s) * 2); }
 .steps-art i { position: absolute; width: var(--s); height: var(--s); left: 0; top: 0; background: #cffafe; }
 .steps-art i:nth-child(2) { left: var(--s); background: #a5f3fc; }
@@ -212,7 +225,9 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .hero__photo { gap: 16px; }
   .hero__arch { --z: 1.0306; --cx: .4986; --cy: .286; aspect-ratio: 718 / 256; }
   .hero__bumper { --z: 1.136; --cy: .562; aspect-ratio: 718 / 216; }
-  .hero__mark { top: calc(59.2% + 12px); gap: 8px; font-size: 22px; line-height: 28px; }
+  .hero__gone { --step: 8.5px; --w: 2.8px; }
+  .hero__gone .corners { --t: 4px; --r: 7px; }
+  .hero__mark { top: calc(62.9% + 1px); gap: 6px; font-size: 22px; line-height: 28px; }
   .hero__arrow { width: 28px; height: 20px; }
   .steps-art { --s: 44px; }
   .hero__text { padding: 32px 16px 40px; grid-template-columns: auto 336px; justify-content: space-between; gap: 24px; }
@@ -351,12 +366,17 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .search[data-feature='cargo'] { --cx: .678; --cy: .409; --s: 1; --fw: .15; --fr: .83; }
 .search[data-feature='wheel'] { --cx: .471; --cy: .746; --s: 1.4; --fw: .17; --fr: 1; }
 /* Вся фура: до проверки и после неё. --far подобран так, чтобы снимок закрывал карточку */
-.search { --far: .46; }
-.search[data-feature='all'] { --cx: .485; --cy: .505; --s: var(--far); --fw: 0; --fr: 1; }
+.search { --far: .46; --far-x: .485; --far-y: .54; }
+.search[data-feature='all'] { --cx: var(--far-x); --cy: var(--far-y); --s: var(--far); --fw: 0; --fr: 1; }
 .window__shots { --z: 2.36; position: relative; display: grid; gap: 8px; padding: 8px; }
-.shot { position: relative; height: 168px; overflow: hidden; border-radius: var(--r-sm); background: #cfd6da; }
+.shot { position: relative; height: max(168px, 36vw); overflow: hidden; border-radius: var(--r-sm); background: #cfd6da; }
 .shot__stage { position: absolute; left: 50%; top: 50%; width: calc(var(--z) * 100%); aspect-ratio: 4 / 3; transform-origin: 0 0; transform: scale(var(--s)) translate(calc(var(--cx) * -100%), calc(var(--cy) * -100%)); transition: transform 700ms cubic-bezier(0.4, 0, 0.1, 1); }
 .shot__stage img { width: 100%; height: 100%; }
+/* Место номера отмечено, только когда видна вся фура */
+.shot__stage .gone { opacity: 0; transition: opacity 200ms ease; }
+.search[data-feature='all'] .gone { opacity: 1; transition-delay: 500ms; }
+.shot__stage .gone { --step: 6px; --w: 2.2px; }
+.shot__stage .gone .corners { --t: 3px; --r: 6px; }
 .shot__frame { left: 50%; top: 50%; width: calc(var(--fw) * var(--z) * var(--s) * 100%); aspect-ratio: var(--fr); transform: translate(-50%, -50%) scale(1.25); opacity: 0; transition: opacity 120ms ease, transform 0s 120ms; }
 .search.is-scan .shot__frame { opacity: 1; transform: translate(-50%, -50%); transition: opacity 240ms ease, transform 400ms var(--ease-out); }
 .place { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; height: 32px; padding-inline: 16px; border-radius: 999px; background: var(--surface); font-size: 16px; font-weight: 500; white-space: nowrap; }
@@ -389,15 +409,15 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 /* Снимки друг над другом: рамка колеса ниже карточки, вторая подпись не касается круга */
 @media (max-width: 559px) {
   .search[data-feature='wheel'] { --fw: .125; }
-  .shot:nth-child(2) .place { top: auto; bottom: 8px; }
+  .shot:nth-child(2) .place { inset: auto 8px 8px auto; }
 }
 @media (min-width: 560px) {
-  .search { --far: .66; }
+  .search { --far: .66; --far-x: .44; --far-y: .505; }
   .window__shots { --z: 2.77; grid-template-columns: 1fr 1fr; }
   .shot { height: 304px; }
 }
 @media (min-width: 768px) {
-  .search { --far: .72; grid-template-columns: 1fr auto; align-items: end; padding-bottom: var(--inset); }
+  .search { --far: .72; --far-x: .385; grid-template-columns: 1fr auto; align-items: end; padding-bottom: var(--inset); }
   .search__panel { grid-row: 2; grid-column: 1 / -1; margin-inline: var(--inset); padding: 16px; }
   .search__next { grid-area: 1 / 2; margin: 0 var(--pad) 0 0; }
   .window { grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: auto 80px; }
@@ -414,7 +434,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .window__ask p { font-size: 20px; }
 }
 @media (min-width: 992px) {
-  .search { --far: .7; }
+  .search { --far: .7; --far-x: .43; }
   .window { grid-template-columns: 296px minmax(0, 1fr); }
   .window__shots { --z: 2.77; }
   .shot { height: 384px; }
@@ -422,7 +442,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .toggle__label { position: static; width: auto; height: auto; clip-path: none; }
 }
 @media (min-width: 1248px) {
-  .search { --far: .62; }
+  .search { --far: .62; --far-x: .455; }
   .search__panel { padding: 24px; }
   .window { grid-template-columns: 360px minmax(0, 1fr); }
   .shot { height: 424px; }
@@ -456,7 +476,9 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .guess__slot::after { border-style: solid; opacity: var(--solid, 0); }
 .guess__slot img { width: 250px; opacity: .6; transform-origin: 0 0; }
 .decide__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.decide__pic { --z: 1.85; --cx: .411; --cy: .489; height: 104px; }
+.decide__pic { --z: 1.85; --cx: .411; --cy: .56; width: 100%; min-width: 0; min-height: 104px; aspect-ratio: 162 / 104; }
+.decide__pic .gone { --step: 3.5px; --w: 1.4px; }
+.decide__pic .gone .corners { --t: 1.5px; --r: 3px; }
 .decide__ask { font-size: 20px; line-height: 28px; letter-spacing: -0.01em; text-align: center; }
 .decide__buttons { display: grid; align-content: center; gap: 8px; min-height: 104px; }
 @media (min-width: 768px) {
@@ -693,7 +715,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 
 /* ───────── Начальные состояния анимаций ───────── */
 @media (prefers-reduced-motion: no-preference) {
-  .js .hero__arrow, .js .hero__word { visibility: hidden; }
+  .js .hero__gone > *, .js .hero__arrow, .js .hero__word { visibility: hidden; }
 }
 /* Меньше движения: без сдвигов и масштаба, остаются только мягкие смены прозрачности */
 @media (prefers-reduced-motion: reduce) {
@@ -709,12 +731,12 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { opacity: 1 !important; }
-  .trio__card, .plan__card, .squares i, .hero__arrow, .hero__word, .trio figcaption > .plate, .slot__empty, .plan__eye, .plan__pills span {
+  .trio__card, .plan__card, .squares i, .gone > *, .hero__arrow, .hero__word, .trio figcaption > .plate, .slot__empty, .plan__eye, .plan__pills span {
     opacity: 1 !important; visibility: visible !important;
   }
   .trio__card, .plan__card { transform: none !important; }
   .slot__ghost { opacity: 0 !important; }
-  .plan__glass { clip-path: none !important; }
+  .plan__glass, .gone__lines { clip-path: none !important; }
   .trio__card, .plan__card, .search__panel, .cell, .fact { break-inside: avoid; }
   h2, h3, .head { break-after: avoid; }
 }

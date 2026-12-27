@@ -8,11 +8,17 @@ const $$ = (sel, root = document) => gsap.utils.toArray(sel, root)
 // Блок проявляется, едва показался снизу: пустых мест при прокрутке не остаётся
 const EDGE = 'top 88%'
 
-// А0. Треугольник поднимается к пустому месту на бампере, затем подпись «Номера нет»
+// Пустое место номера: сходятся красные уголки, затем слева направо ложатся линии
+function markGone(tl, gone, at) {
+  tl.fromTo($('.corners', gone), { autoAlpha: 0, scale: 1.25 }, { autoAlpha: 1, scale: 1 }, at)
+    .fromTo($('.gone__lines', gone), { autoAlpha: 0, clipPath: 'inset(0 100% 0 0)' }, { autoAlpha: 1, clipPath: 'inset(0 0% 0 0)' }, '-=0.1')
+}
+
+// А0. Место номера отмечено красным, к нему поднимается треугольник, затем подпись «Номера нет»
 function emptyPlate() {
-  gsap
-    .timeline({ delay: 0.5 })
-    .fromTo('.hero__arrow', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 })
+  const tl = gsap.timeline({ delay: 0.5 })
+  markGone(tl, $('.hero__gone'), 0)
+  tl.fromTo('.hero__arrow', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, '-=0.1')
     .fromTo('.hero__word', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.24 }, '-=0.1')
 }
 
@@ -25,11 +31,12 @@ function threePhotos({ row }) {
     empty: $('.slot__empty', card),
   })
 
-  // Второй снимок: номер гаснет, остаётся пунктир
+  // Второй снимок: номер гаснет, остаётся пунктир, а на бампере отмечено пустое место
   const vanish = (tl, card, at) => {
     const { ghost, empty } = parts(card)
     tl.fromTo(ghost, { opacity: 1 }, { opacity: 0, duration: 0.3 }, at)
       .fromTo(empty, { opacity: 0 }, { opacity: 1, duration: 0.3 }, '<0.1')
+    markGone(tl, $('.gone', card), '<')
   }
   // Третий снимок: номер возвращается
   const comeBack = (tl, card, at) =>
@@ -95,7 +102,7 @@ export function initReveal() {
       // Меньше движения: ничего не прячем и не двигаем, результат виден сразу.
       // После поворота экрана уже показанное второй раз не проигрываем.
       if (!motion || played.hero) {
-        gsap.set('.hero__arrow, .hero__word', { autoAlpha: 1 })
+        gsap.set('.hero__gone > *, .hero__arrow, .hero__word', { autoAlpha: 1 })
         played.hero = true
         return
       }
