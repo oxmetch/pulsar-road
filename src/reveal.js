@@ -30,51 +30,59 @@ function cardsInTurn(list, cards, row) {
   else $$(cards).forEach((card) => whenSeen(gsap.timeline().from(card, CARD), card, CARD_START))
 }
 
-// А3. Один квадрат против сорока восьми: 15 мс на квадрат
-function fines() {
-  const [single, many] = $$('.squares')
-  const tl = gsap
-    .timeline()
-    .from(single.children, { opacity: 0, duration: 0.24 })
-    .from(many.children, { opacity: 0, duration: 0.12, stagger: 0.015 }, '+=0.15')
-  whenSeen(tl, many, EDGE)
-}
-
 // А12. Счётчик, как на smartrail.kz: каждая цифра прокручивает ленту из 10 цифр снизу вверх
-// и встаёт на значение. Числа идут волной через 0,15 с, цифры внутри числа едут вместе.
+// и встаёт на значение. Цифры трогаются по одной слева направо, следующая через 0,15 с.
 const COUNT = { duration: 1.4, step: 0.15, start: 'top 92%' }
 
-function counters({ row }) {
-  const numbers = $$('.fact__num')
-  const values = numbers.map((el) => el.textContent)
-  const restore = (i) => (numbers[i].textContent = values[i])
+function odometer(el) {
+  const value = el.textContent
+  // Лента заканчивается нужной цифрой: d+1, d+2, … , d
+  const digits = [...value].map((ch) => {
+    if (!/\d/.test(ch)) return ch
+    const strip = Array.from({ length: 10 }, (_, k) => `<i>${(+ch + 1 + k) % 10}</i>`).join('')
+    return `<span class="odo__col"><span class="odo__ph">${ch}</span><span class="odo__strip">${strip}</span></span>`
+  })
+  el.innerHTML = `<span class="sr">${value}</span><span aria-hidden="true">${digits.join('')}</span>`
+  const strips = $$('.odo__strip', el)
+  const restore = () => (el.textContent = value)
+  gsap.set(strips, { yPercent: 10 }) // лента под окошком: до старта цифр не видно
+  const tl = gsap
+    .timeline()
+    .to(strips, { yPercent: -90, duration: COUNT.duration, stagger: COUNT.step, onComplete: restore }, 0)
+    .fromTo(strips, { filter: 'blur(2px)' }, { filter: 'blur(0px)', duration: 0.9, ease: 'none', stagger: COUNT.step }, 0)
+  return { el, tl, restore, turn: strips.length * COUNT.step }
+}
 
-  const roll = (tl, el, i, at) => {
-    // Лента заканчивается нужной цифрой: d+1, d+2, … , d
-    const digits = [...values[i]].map((ch) => {
-      if (!/\d/.test(ch)) return ch
-      const strip = Array.from({ length: 10 }, (_, k) => `<i>${(+ch + 1 + k) % 10}</i>`).join('')
-      return `<span class="odo__col"><span class="odo__ph">${ch}</span><span class="odo__strip">${strip}</span></span>`
-    })
-    el.innerHTML = `<span class="sr">${values[i]}</span><span aria-hidden="true">${digits.join('')}</span>`
-    const strips = $$('.odo__strip', el)
-    gsap.set(strips, { yPercent: 10 }) // лента под окошком: до старта цифр не видно
-    tl.to(strips, { yPercent: -90, duration: COUNT.duration, onComplete: restore, onCompleteParams: [i] }, at)
-      .fromTo(strips, { filter: 'blur(2px)' }, { filter: 'blur(0px)', duration: 0.9, ease: 'none' }, at)
+// Числа одного блока ждут своей очереди: следующее трогается сразу за последней цифрой прошлого,
+// даже если на экран они попали вместе
+function countInTurn(counters, start) {
+  let freeAt = 0
+  const calls = []
+  counters.forEach(({ el, tl, turn }) =>
+    whenSeen(tl, el, start, () => {
+      const now = gsap.ticker.time
+      const at = Math.max(now, freeAt)
+      freeAt = at + turn
+      calls.push(gsap.delayedCall(at - now, () => tl.play()))
+    }),
+  )
+  return () => {
+    calls.forEach((call) => call.kill())
+    counters.forEach(({ restore }) => restore())
   }
+}
 
-  if (row) {
-    const tl = gsap.timeline()
-    numbers.forEach((el, i) => roll(tl, el, i, i * COUNT.step))
-    whenSeen(tl, numbers[0], COUNT.start)
-  } else {
-    numbers.forEach((el, i) => {
-      const tl = gsap.timeline()
-      roll(tl, el, i, 0)
-      whenSeen(tl, el, COUNT.start)
-    })
-  }
-  return () => numbers.forEach((_, i) => restore(i))
+const facts = () => countInTurn($$('.fact__num').map(odometer), COUNT.start)
+
+// А3. Один квадрат против сорока восьми: 15 мс на квадрат. Квадраты ложатся вслед за цифрами суммы
+function fines() {
+  const sums = $$('.fine').map((fine) => {
+    const counter = odometer(fine.querySelector('.fine__sum'))
+    const squares = fine.querySelector('.squares').children
+    counter.tl.from(squares, { opacity: 0, duration: 0.12, stagger: 0.015 }, 0.3)
+    return counter
+  })
+  return countInTurn(sums, EDGE)
 }
 
 export function initReveal() {
@@ -96,9 +104,14 @@ export function initReveal() {
       played.hero = true
       emptyPlate()
       cardsInTurn('.trio', '.trio__card', tablet)
-      fines()
+      const restoreFines = fines()
       cardsInTurn('.plan', '.plan__card', laptop)
-      return counters({ row: laptop }) // при повороте экрана возвращаем обычный текст
+      const restoreFacts = facts()
+      // При повороте экрана возвращаем обычный текст
+      return () => {
+        restoreFines()
+        restoreFacts()
+      }
     },
   )
   // Шрифты меняют высоту текста, поэтому точки запуска считаем заново

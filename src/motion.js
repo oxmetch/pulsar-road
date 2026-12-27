@@ -30,14 +30,15 @@ function playVisible() {
   waiting.forEach((check) => check())
 }
 
-export function whenSeen(timeline, trigger, start) {
+// play: как запустить, если нужна очередь
+export function whenSeen(timeline, trigger, start, play = () => timeline.play()) {
   timeline.pause()
   let st = null
   const check = () => {
     if (!st?.isActive || !staysInView(st)) return
     waiting.delete(check)
     st.kill()
-    timeline.play()
+    play()
   }
   waiting.add(check)
   st = ScrollTrigger.create({ trigger, start, end: 'bottom 10%', onToggle: check, onKill: () => waiting.delete(check) })

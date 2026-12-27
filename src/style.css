@@ -300,7 +300,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .fine { display: grid; gap: 16px; padding: 32px var(--pad); }
 .fine + .fine { border-top: 1px solid var(--line); }
 .fine__name { color: var(--text-2); line-height: 28px; }
-.fine__sum { font-size: 44px; line-height: 48px; letter-spacing: -0.04em; }
+.fine__sum { font-size: 44px; line-height: 48px; letter-spacing: -0.04em; font-kerning: none; }
 .fine__note { padding-top: 8px; color: var(--text-3); text-wrap: balance; }
 .squares { --n: 12; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 8px; }
 .squares i { aspect-ratio: 1; background: var(--brand); }
