@@ -8,12 +8,12 @@ const $$ = (sel, root = document) => gsap.utils.toArray(sel, root)
 // Блок проявляется, едва показался снизу: пустых мест при прокрутке не остаётся
 const EDGE = 'top 88%'
 
-// А0. Рамка сходится к пустому месту на бампере, затем подпись «Номера нет»
+// А0. Треугольник поднимается к пустому месту на бампере, затем подпись «Номера нет»
 function emptyPlate() {
   gsap
     .timeline({ delay: 0.5 })
-    .fromTo('.hero__frame', { autoAlpha: 0, scale: 1.5 }, { autoAlpha: 1, scale: 1 })
-    .fromTo('.hero__chip', { autoAlpha: 0, x: -8 }, { autoAlpha: 1, x: 0, duration: 0.24 }, '-=0.1')
+    .fromTo('.hero__arrow', { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 })
+    .fromTo('.hero__word', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.24 }, '-=0.1')
 }
 
 // А2. Номер был, исчез и вернулся
@@ -95,7 +95,7 @@ export function initReveal() {
       // Меньше движения: ничего не прячем и не двигаем, результат виден сразу.
       // После поворота экрана уже показанное второй раз не проигрываем.
       if (!motion || played.hero) {
-        gsap.set('.hero__frame, .hero__chip', { autoAlpha: 1 })
+        gsap.set('.hero__arrow, .hero__word', { autoAlpha: 1 })
         played.hero = true
         return
       }

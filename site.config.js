@@ -21,7 +21,6 @@ export default {
     locale: 'ru_RU',
     // Переключатель ведёт на другой язык
     otherLang: 'kk',
-    otherShort: 'Қаз',
     otherName: 'Қазақша',
     otherLink: './kk/',
   },
@@ -32,7 +31,6 @@ export default {
     bin: 'БСН 260440900648',
     locale: 'kk_KZ',
     otherLang: 'ru',
-    otherShort: 'Рус',
     otherName: 'Русский',
     otherLink: '../',
   },

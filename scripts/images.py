@@ -27,6 +27,9 @@ FEATURES = {"scratch": (.425, .522, 3.83), "sticker": (.52, .55, 8.66),
             "cargo": (.705, .395, 3.11), "wheel": (.468, .7515, 4.15)}
 RATIO = 196 / 270
 
+# Бампер крупно для первого экрана: левый, верхний, правый и нижний край в долях снимка front
+BUMPER = (.24, .58, .76, .9304)
+
 
 def save(im, path, quality=80):
     im.save(path, "WEBP", quality=quality, method=6, xmp=XMP)
@@ -46,6 +49,9 @@ def main():
         widths(Image.open(src / f"{name}.png").convert("RGB"), name, sizes, out)
     for name, sizes in PLATES.items():
         widths(Image.open(src / f"{name}.png").convert("RGBA"), name, sizes, out)
+    front = Image.open(src / "front.png").convert("RGB")
+    bumper = front.crop([round(v * (front.width, front.height)[i % 2]) for i, v in enumerate(BUMPER)])
+    widths(bumper, "bumper", (480, 800, bumper.width), out)
     for photo in ("before", "under"):
         im = Image.open(src / f"{photo}.png").convert("RGB")
         for feature, (cx, cy, zoom) in FEATURES.items():
