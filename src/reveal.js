@@ -31,8 +31,8 @@ function cardsInTurn(list, cards, row) {
 }
 
 // А12. Счётчик, как на smartrail.kz: каждая цифра прокручивает ленту из 10 цифр снизу вверх
-// и встаёт на значение. Цифры трогаются по одной слева направо, следующая через 0,15 с.
-const COUNT = { duration: 1.4, step: 0.15, start: 'top 92%' }
+// и встаёт на значение. Цифры трогаются по одной слева направо, следующая через 0,1 с.
+const COUNT = { duration: 1.1, blur: 0.7, step: 0.1, start: 'top 92%' }
 
 function odometer(el) {
   const value = el.textContent
@@ -49,7 +49,7 @@ function odometer(el) {
   const tl = gsap
     .timeline()
     .to(strips, { yPercent: -90, duration: COUNT.duration, stagger: COUNT.step, onComplete: restore }, 0)
-    .fromTo(strips, { filter: 'blur(2px)' }, { filter: 'blur(0px)', duration: 0.9, ease: 'none', stagger: COUNT.step }, 0)
+    .fromTo(strips, { filter: 'blur(2px)' }, { filter: 'blur(0px)', duration: COUNT.blur, ease: 'none', stagger: COUNT.step }, 0)
   return { el, tl, restore, turn: strips.length * COUNT.step }
 }
 
@@ -76,13 +76,13 @@ const facts = () => countInTurn($$('.fact__num').map(odometer), COUNT.start)
 
 // А3. Один квадрат против сорока восьми. Квадраты вспыхивают вразброс, пока крутятся цифры суммы.
 // Порядок случайный, при каждой загрузке новый
-const SQUARE = { opacity: 0, scale: 0.6, duration: 0.3, stagger: { amount: 1.2, from: 'random' } }
+const SQUARE = { opacity: 0, scale: 0.6, duration: 0.25, stagger: { amount: 0.8, from: 'random' } }
 
 function fines() {
   const sums = $$('.fine').map((fine) => {
     const counter = odometer(fine.querySelector('.fine__sum'))
     const squares = fine.querySelector('.squares').children
-    counter.tl.from(squares, SQUARE, 0.3)
+    counter.tl.from(squares, SQUARE, 0.2)
     return counter
   })
   return countInTurn(sums, EDGE)
