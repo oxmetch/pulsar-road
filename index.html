@@ -159,120 +159,83 @@
 
     <!-- 3 · Поиск примет -->
     <section class="sec" id="search" aria-labelledby="h-search">
-      <div class="col block block--search">
+      <div class="col search" data-feature="scratch">
         <div class="head">
           <p class="eyebrow">Поиск примет</p>
-          <h2 id="h-search">Нажмите на отметку.<br>Найдите хотя бы две приметы</h2>
+          <h2 id="h-search">Найдите хотя бы<br>две приметы</h2>
         </div>
-        <div class="search">
-          <div class="search__shots">
-            <div class="shot shot--main" data-shot>
-              <div class="shot__stage">
-                <div class="shot__img"><img src="/img/under-1200.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w, /img/under-1800.webp 1800w, /img/under-2400.webp 2400w" sizes="(min-width: 1248px) 776px, (min-width: 992px) 64vw, (min-width: 768px) 95vw, 124vw" width="2400" height="1800" loading="lazy" alt="КамАЗ под весовой аркой. Колёса закрыты бетонным ограждением"></div>
-                <div class="marks">
-                  <svg class="marks__lines marks__lines--wide" viewBox="0 0 776 582" aria-hidden="true"><path d="M222 340L304 317M460 364L412 326M632 146L560 206"/></svg>
-                  <svg class="marks__lines marks__lines--phone" viewBox="0 0 480 360" aria-hidden="true"><path d="M133 216L188 196M297 238L255 202M375 96L346 127"/></svg>
-                  <button class="mark mark--left" type="button" data-feature="scratch" aria-label="Царапина на двери: приблизить"><span class="mark__ring"></span><span class="mark__dot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span class="mark__pill"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><b>Царапина</b></span></button>
-                  <button class="mark" type="button" data-feature="sticker" aria-label="Наклейка на кабине: приблизить"><span class="mark__ring"></span><span class="mark__dot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span class="mark__pill"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><b>Наклейка</b></span></button>
-                  <button class="mark" type="button" data-feature="cargo" aria-label="Груз и тент: приблизить"><span class="mark__ring"></span><span class="mark__dot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></span><span class="mark__pill"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><b>Груз</b></span></button>
-                  <button class="mark" type="button" data-feature="wheel" aria-label="Колесо: приблизить"><span class="mark__ring"></span><span class="mark__dot"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg><span class="unknown" aria-hidden="true">?</span></span></button>
-                </div>
+        <div class="search__panel">
+          <div class="window">
+            <ul class="window__list">
+                <li><button class="row is-current" type="button" data-row="scratch" aria-current="true"><span class="row__pic"><img src="/img/scratch-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Царапина</span><span class="row__state">Сравниваем</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
+                <li><button class="row" type="button" data-row="sticker"><span class="row__pic"><img src="/img/sticker-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Наклейка</span><span class="row__state">Не открыта</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
+                <li><button class="row" type="button" data-row="cargo"><span class="row__pic"><img src="/img/cargo-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Груз и тент</span><span class="row__state">Не открыта</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
+                <li><button class="row" type="button" data-row="wheel"><span class="row__pic"><img src="/img/wheel-before.webp" width="540" height="392" loading="lazy" alt=""></span><span class="row__text"><span class="row__name">Колесо</span><span class="row__state">Не открыта</span></span><i class="row__mark" aria-hidden="true"></i></button></li>
+            </ul>
+            <p class="window__count" role="status">Найдено 0 из 4</p>
+            <div class="window__shots">
+                <div class="shot"><div class="shot__stage"><img src="/img/before-1200.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w, /img/before-2400.webp 2400w" sizes="1300px" width="2400" height="1800" loading="lazy" alt="КамАЗ до арки, номер на месте"></div><span class="corners corners--brand shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="place">До арки</span></div>
+                <div class="shot"><div class="shot__stage"><img src="/img/under-1200.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w, /img/under-1800.webp 1800w, /img/under-2400.webp 2400w" sizes="1300px" width="2400" height="1800" loading="lazy" alt="КамАЗ под аркой, номера нет"></div><span class="corners corners--brand shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="place">Под аркой</span></div>
+                <span class="seam" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 22 22"><path d="M4 11.5l4.5 4.5L18 6"/></svg><i class="unknown">?</i></span>
+            </div>
+            <div class="window__ask">
+              <p data-question>Царапина та же?</p>
+              <div class="window__buttons">
+                <button class="pill pill--soft" type="button" data-no>Нет, другая</button>
+                <button class="pill" type="button" data-yes>Да, та же</button>
+                <button class="pill pill--dark" type="button" data-finish hidden>Показать результат</button>
               </div>
-              <span class="place">Под аркой</span>
-              <span class="corners shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <svg class="shot__dashed" aria-hidden="true"><rect x="2" y="2" rx="12"/></svg>
-              <span class="shot__label"><svg class="tick" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 11.5l4.5 4.5L18 6"/></svg><span class="unknown" aria-hidden="true">?</span><b></b></span>
-            </div>
-            <div class="shot shot--side" data-shot>
-              <div class="shot__stage"><div class="shot__img"><img src="/img/before-800.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w, /img/before-2400.webp 2400w" sizes="(min-width: 1248px) 384px, (min-width: 992px) 32vw, (min-width: 768px) 48vw, 62vw" width="2400" height="1800" loading="lazy" alt="Тот же КамАЗ до арки"></div></div>
-              <span class="place">До арки</span>
-              <span class="corners shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
-            <div class="shot shot--side" data-shot>
-              <div class="shot__stage"><div class="shot__img"><img src="/img/after-800.webp" srcset="/img/after-480.webp 480w, /img/after-800.webp 800w, /img/after-1200.webp 1200w, /img/after-1800.webp 1800w, /img/after-2400.webp 2400w" sizes="(min-width: 1248px) 384px, (min-width: 992px) 32vw, (min-width: 768px) 48vw, 62vw" width="2400" height="1800" loading="lazy" alt="Тот же КамАЗ после арки"></div></div>
-              <span class="place">После арки</span>
-              <span class="corners shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
-          </div>
-          <div class="search__bar">
-            <div class="counter">
-              <div class="counter__squares" aria-hidden="true"><i></i><i></i><i></i><i><span>?</span></i></div>
-              <p class="counter__text" role="status">Найдено 0 из 4</p>
-            </div>
-            <div class="search__buttons">
-              <button class="btn btn--light" type="button" data-zoom-out hidden>Показать всю фуру</button>
-              <a class="btn btn--dark" href="#result" data-show-result hidden>Показать результат <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a>
             </div>
           </div>
         </div>
+        <div class="search__next"><a class="btn btn--dark" href="#result" data-show-result hidden>Показать результат <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a></div>
       </div>
     </section>
 
     <!-- 4 · Результат -->
     <section class="sec" id="result" aria-labelledby="h-result">
-      <div class="col block block--result">
-        <div class="verdict">
+      <div class="col">
+        <div class="head verdict">
+          <p class="eyebrow">Результат</p>
           <p class="verdict__wait" aria-hidden="true">Сравниваем царапину, наклейку, груз и колесо</p>
-          <h2 class="verdict__title" id="h-result" tabindex="-1">Вероятно,<br>та же фура</h2>
-          <div class="verdict__score">
-            <div class="score" aria-hidden="true"><i></i><i></i><i></i><i class="unknown">?</i></div>
-            <p>Совпало 3 из 4 примет</p>
+          <h2 class="verdict__title" id="h-result" tabindex="-1">Вероятно, та же фура</h2>
+        </div>
+        <div class="cells">
+          <div class="cell">
+            <div class="cell__head"><h3>Совпало 3 из 4 примет</h3><p>Четвёртую закрыл бетонный блок</p></div>
+            <div class="cell__art">
+              <ul class="proof">
+                <li><svg class="ok" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Царапина на двери</li>
+                <li><svg class="ok" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Наклейка на кабине</li>
+                <li><svg class="ok" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Груз и тент</li>
+                <li><i class="unknown" aria-hidden="true">?</i>Колесо не видно</li>
+              </ul>
+            </div>
+          </div>
+          <div class="cell">
+            <div class="cell__head"><h3>Есть вероятный номер</h3><p>Его видели на снимке до арки</p></div>
+            <div class="cell__art">
+              <div class="mini">
+                <div class="crop mini__truck"><div class="crop__in"><img src="/img/before-800.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w, /img/before-2400.webp 2400w" sizes="460px" width="2400" height="1800" loading="lazy" alt="КамАЗ до арки, номер на месте"><i data-plate-from></i></div></div>
+                <span class="guess__slot"><img data-plate-to src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt="Предположительно номер 000 AAA 00"></span>
+              </div>
+            </div>
+          </div>
+          <div class="cell">
+            <div class="cell__head"><h3>Решение принимает человек</h3><p>Система только подсказывает</p></div>
+            <div class="cell__art">
+              <div class="mini decide">
+                <div class="decide__pair"><div class="crop decide__pic"><div class="crop__in"><img src="/img/before-800.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w, /img/before-2400.webp 2400w" sizes="300px" width="2400" height="1800" loading="lazy" alt=""></div></div><div class="crop decide__pic"><div class="crop__in"><img src="/img/under-800.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w, /img/under-1800.webp 1800w, /img/under-2400.webp 2400w" sizes="300px" width="2400" height="1800" loading="lazy" alt=""></div></div></div>
+                <p class="decide__ask" role="status">Это одна фура?</p>
+                <div class="decide__buttons">
+                  <button class="pill pill--dark" type="button" data-confirm>Подтвердить</button>
+                  <button class="pill pill--soft" type="button" data-reject>Отклонить</button>
+                  <button class="pill pill--soft" type="button" data-again hidden>Изменить ответ</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="pair">
-          <svg class="pair__links" aria-hidden="true"></svg>
-          <span class="pair__middle" aria-hidden="true"><span class="pair__arrow pair__arrow--side"><svg width="96" height="48" viewBox="0 0 96 48"><path d="M30 24h36M56 14l10 10-10 10"/></svg></span></span>
-          <figure class="pair__fig">
-            <div class="pair__photo">
-              <img src="/img/before-1200.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w" sizes="(min-width: 1248px) 551px, (min-width: 768px) 46vw, 92vw" width="2400" height="1800" loading="lazy" alt="КамАЗ до арки, номер на месте">
-              <span class="corners corners--brand" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-            </div>
-            <figcaption><span>До арки</span><img class="plate" data-plate-from src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt="Номер 000 AAA 00"></figcaption>
-          </figure>
-          <span class="pair__arrow pair__arrow--down" aria-hidden="true"><svg width="44" height="68" viewBox="0 0 44 68"><path d="M22 18v32M13 41l9 9 9-9"/></svg></span>
-          <figure class="pair__fig pair__fig--guess">
-            <div class="pair__photo">
-              <img src="/img/under-1200.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w, /img/under-1800.webp 1800w" sizes="(min-width: 1248px) 551px, (min-width: 768px) 46vw, 92vw" width="2400" height="1800" loading="lazy" alt="КамАЗ под аркой, номера нет">
-              <span class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
-              <span class="pair__unseen unknown" aria-hidden="true">?</span>
-            </div>
-            <figcaption><span>Под аркой</span><span class="guess"><span class="guess__slot"><img data-plate-to src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt="Предположительно номер 000 AAA 00"></span><b aria-hidden="true">?</b></span></figcaption>
-          </figure>
-        </div>
-        <div class="same">
-          <h3>Что совпало</h3>
-          <ul class="same__list">
-            <li class="same__card">
-              <div class="same__pair">
-                <div class="frag"><img src="/img/scratch-before.webp" width="626" height="455" loading="lazy" alt="Царапина на двери до арки"><span>До арки</span></div>
-                <div class="frag"><img src="/img/scratch-under.webp" width="626" height="455" loading="lazy" alt="Та же царапина под аркой"><span>Под аркой</span></div>
-              </div>
-              <p><svg class="ok" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Царапина на двери</p>
-            </li>
-            <li class="same__card">
-              <div class="same__pair">
-                <div class="frag"><img src="/img/sticker-before.webp" width="540" height="392" loading="lazy" alt="Жёлтая наклейка на кабине до арки"><span>До арки</span></div>
-                <div class="frag"><img src="/img/sticker-under.webp" width="540" height="392" loading="lazy" alt="Та же наклейка под аркой"><span>Под аркой</span></div>
-              </div>
-              <p><svg class="ok" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Наклейка на кабине</p>
-            </li>
-            <li class="same__card">
-              <div class="same__pair">
-                <div class="frag"><img src="/img/cargo-before.webp" width="772" height="560" loading="lazy" alt="Серый тент с голубой заплатой до арки"><span>До арки</span></div>
-                <div class="frag"><img src="/img/cargo-under.webp" width="772" height="560" loading="lazy" alt="Тот же тент под аркой"><span>Под аркой</span></div>
-              </div>
-              <p><svg class="ok" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Груз и тент</p>
-            </li>
-            <li class="same__card">
-              <div class="same__pair">
-                <div class="frag"><img src="/img/wheel-before.webp" width="578" height="420" loading="lazy" alt="Переднее колесо до арки"><span>До арки</span></div>
-                <div class="frag"><img src="/img/wheel-under.webp" width="578" height="420" loading="lazy" alt="Под аркой колесо закрыто бетонным ограждением"><span>Под аркой</span></div>
-              </div>
-              <p><i class="unknown" aria-hidden="true">?</i>Колесо: не видно</p>
-            </li>
-          </ul>
-        </div>
-        <p class="decides"><span>Система подсказывает.</span> Решение принимает человек.</p>
       </div>
     </section>
 

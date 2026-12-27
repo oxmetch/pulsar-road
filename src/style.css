@@ -287,218 +287,147 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .squares { max-width: 640px; }
 }
 
-/* ───────── 3 · Поиск примет ───────── */
-.block--search { padding-bottom: 8px; }
-.search { margin-inline: 8px; padding: 8px; border-radius: var(--r-lg); background: var(--panel); }
-.search__shots { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.shot { position: relative; overflow: hidden; border-radius: var(--r-sm); background: #cfd6da; isolation: isolate; }
-.shot--main { grid-column: 1 / -1; aspect-ratio: 324 / 360; }
-.shot--side { aspect-ratio: 158 / 164; }
-.shot.is-zoomed { cursor: zoom-out; }
-/* Сцена: снимок целиком. На телефоне он шире окна и сдвинут к кабине */
-.shot__stage { position: absolute; top: 0; left: -26.2%; width: 148.15%; aspect-ratio: 4 / 3; }
-.shot--side .shot__stage { left: -17.7%; width: 153.2%; }
-.shot__img { position: absolute; inset: 0; transform-origin: 0 0; }
-.shot__img img { width: 100%; height: 100%; }
-.place { position: absolute; left: 8px; top: 8px; display: flex; white-space: nowrap; align-items: center; height: 32px; padding-inline: 16px; border-radius: 999px; background: var(--surface); font-size: 16px; font-weight: 500; }
-.shot--main .place { height: 36px; }
+/* ───────── Кнопки внутри окна ───────── */
+.pill { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding-inline: 24px; border-radius: 999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--text); font-size: 18px; line-height: 24px; font-weight: 500; white-space: nowrap; transition: transform 160ms var(--ease-out), background-color 150ms var(--ease-out); }
+.pill--soft { box-shadow: inset 0 0 0 1px #8a8f93; }
+.pill--dark { background: var(--text); color: #fff; }
+.pill:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) { .pill:hover, .row:not(.is-current):hover { background: var(--panel); } .pill--dark:hover { background: #2b2f33; } }
 
-.marks, .marks__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-.marks__lines { stroke: #fff; stroke-width: 2.5; }
-.marks__lines--wide { display: none; }
-.mark { position: absolute; left: var(--x); top: var(--y); width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; filter: drop-shadow(0 6px 12px #0000002e); }
-.mark > span { position: absolute; }
-.mark__dot { inset: 0; display: grid; place-items: center; border-radius: 50%; background: var(--surface); transition: transform 160ms var(--ease-out); }
-.mark__dot svg { stroke-width: 2.25; }
-.mark__dot .unknown { display: none; }
-.mark:active .mark__dot { transform: scale(0.94); }
-.mark__ring { inset: 0; border: 2px solid #fff; border-radius: 50%; opacity: 0; pointer-events: none; }
-.mark__pill {
-  left: 0; top: 0; display: flex; align-items: center; gap: 8px; height: 100%; padding: 0 24px 0 16px; border-radius: 999px;
-  background: var(--brand); font-size: 20px; white-space: nowrap; pointer-events: none;
-  opacity: 0; clip-path: inset(0 calc(100% - 48px) 0 0 round 28px);
-  transition: clip-path 240ms var(--ease-out), opacity 120ms var(--ease-out);
-}
-.mark__pill svg, .tick { width: 24px; height: 24px; stroke-width: 2.5; }
-.mark b { opacity: 0; transition: opacity 160ms var(--ease-out) 60ms; }
-.mark.is-found .mark__pill { opacity: 1; }
-.mark.is-unseen .mark__dot svg { display: none; }
-.mark.is-unseen .unknown { display: flex; width: 24px; height: 24px; font-size: 15px; }
-[data-feature='scratch'] { --x: 27.7%; --y: 60%; }
-[data-feature='sticker'] { --x: 61.9%; --y: 66.1%; }
-[data-feature='cargo'] { --x: 78.1%; --y: 26.7%; }
-[data-feature='wheel'] { --x: 46.9%; --y: 77.8%; }
+/* ───────── 3 · Поиск примет: окно ───────── */
+.search { display: grid; gap: var(--gap) 0; padding-block: var(--top) 8px; }
+.search > * { min-width: 0; }
+.search__panel { margin-inline: 8px; padding: 8px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--panel); }
+/* Место под кнопку есть всегда, поэтому страница не прыгает */
+.search__next { display: grid; min-height: 56px; margin: -8px var(--pad) 16px; }
+.window { display: grid; overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); }
+/* Телефон: приметы стоят в ряд, название читается в вопросе */
+.window__list { display: grid; grid-template-columns: repeat(4, 1fr); padding: 8px 8px 0; }
+.row { position: relative; display: grid; justify-items: center; gap: 8px; width: 100%; padding: 8px 0; border-radius: var(--r-sm); text-align: left; transition: background-color 200ms ease; }
+.row.is-current { background: var(--panel); }
+.row:focus-visible { outline-offset: -3px; }
+.row__pic { width: 56px; height: 56px; overflow: hidden; border-radius: 8px; background: var(--panel); }
+.row__pic img { width: 100%; height: 100%; object-fit: cover; }
+[data-row='scratch'] img { transform: scale(1.5); }
+.row__text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.row__name { font-size: 20px; line-height: 28px; letter-spacing: -0.01em; }
+.row__state { color: var(--text-2); line-height: 24px; }
+.row__mark { position: relative; width: 12px; height: 12px; border: 1.5px solid #8a8f93; transition: border-color 240ms ease; }
+.row__mark::after { content: ''; position: absolute; inset: -1.5px; background: var(--brand); opacity: 0; transform: scale(0.5); transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); }
+.row.is-found .row__mark { border-color: var(--brand); }
+.row.is-found .row__mark::after { opacity: 1; transform: none; }
+.row.is-unseen .row__mark { border: 1.5px dashed var(--unknown); }
 
-.shot__frame { --c: var(--brand); --t: 3px; --l: 14%; --r: 8px; visibility: hidden; }
-.shot__dashed { position: absolute; visibility: hidden; overflow: visible; stroke: #fff; stroke-width: 4; stroke-dasharray: 14 12; stroke-linecap: butt; }
-.shot__dashed rect { width: calc(100% - 4px); height: calc(100% - 4px); }
-.shot__label { position: absolute; right: 8px; bottom: 8px; display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px 0 16px; border-radius: 999px; background: var(--brand); font-size: 18px; visibility: hidden; transform-origin: 100% 100%; }
-.shot__label .unknown { display: none; }
-.shot__label.is-unseen { background: var(--surface); }
-.shot__label.is-unseen .unknown { display: inline-flex; }
-.shot__label.is-unseen .tick { display: none; }
+/* Оба снимка смотрят в одну точку: --cx и --cy место приметы, --s приближение, --fw и --fr рамка */
+.search[data-feature='scratch'] { --cx: .425; --cy: .518; --s: 1.3; --fw: .14; --fr: 1.5; }
+.search[data-feature='sticker'] { --cx: .52; --cy: .55; --s: 2; --fw: .062; --fr: .93; }
+.search[data-feature='cargo'] { --cx: .678; --cy: .409; --s: 1; --fw: .15; --fr: .83; }
+.search[data-feature='wheel'] { --cx: .471; --cy: .746; --s: 1.4; --fw: .17; --fr: 1; }
+.window__shots { --z: 2.36; position: relative; display: grid; gap: 8px; padding: 8px; }
+.shot { position: relative; height: 168px; overflow: hidden; border-radius: var(--r-sm); background: #cfd6da; }
+.shot__stage { position: absolute; left: 50%; top: 50%; width: calc(var(--z) * 100%); aspect-ratio: 4 / 3; transform-origin: 0 0; transform: scale(var(--s)) translate(calc(var(--cx) * -100%), calc(var(--cy) * -100%)); transition: transform 560ms cubic-bezier(0.4, 0, 0.1, 1); }
+.shot__stage img { width: 100%; height: 100%; }
+.shot__frame { left: 50%; top: 50%; width: calc(var(--fw) * var(--z) * var(--s) * 100%); aspect-ratio: var(--fr); transform: translate(-50%, -50%) scale(1.25); opacity: 0; transition: opacity 120ms ease, transform 0s 120ms; }
+.search.is-hint .shot__frame { opacity: 1; transform: translate(-50%, -50%); transition: opacity 200ms ease, transform 300ms var(--ease-out); }
+.place { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; height: 32px; padding-inline: 16px; border-radius: 999px; background: var(--surface); font-size: 16px; font-weight: 500; white-space: nowrap; }
+.seam { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--brand); box-shadow: 0 0 0 4px var(--surface); opacity: 0; transform: scale(0.8); transition: opacity 120ms ease, transform 120ms ease; }
+.seam svg { stroke-width: 2.5; }
+.seam > .unknown, .search.is-unseen .seam > svg { display: none; }
+.search.is-unseen .seam { background: var(--surface); }
+.search.is-unseen .seam > .unknown { display: flex; }
+.search.is-answered .seam { opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out); }
+.search.is-instant * { transition: none !important; }
 
-.search__bar { display: flex; flex-direction: column; }
-.counter { display: flex; align-items: center; gap: 16px; height: 60px; padding-left: 8px; }
-.counter__squares { display: flex; gap: 8px; }
-.counter__squares i { position: relative; width: 24px; height: 24px; border: 2px solid #8a8f93; font-style: normal; transition: border-color 240ms var(--ease-out); }
-.counter__squares i::after { content: ''; position: absolute; inset: -2px; background: var(--brand); opacity: 0; transform: scale(0.95); transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out); }
-.counter__squares i.is-found { border-color: var(--brand); }
-.counter__squares i.is-found::after { opacity: 1; transform: none; }
-.counter__squares span { display: none; place-items: center; height: 100%; color: var(--unknown); font-size: 15px; line-height: 1; font-weight: 600; }
-.counter__squares i.is-unseen { border: 2px dashed var(--unknown); }
-.counter__squares i.is-unseen span { display: grid; }
-.counter__text { font-size: 20px; line-height: 28px; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
-/* Место под кнопку есть всегда, поэтому блок не меняет высоту. Пока снимок приближён, на нём «Показать всю фуру» */
-.search__buttons { display: grid; min-height: 52px; }
-.search__buttons .btn { grid-area: 1 / 1; height: 52px; }
-@media (max-width: 991px) { .search.is-zoomed [data-show-result] { visibility: hidden; } }
-@media (min-width: 560px) and (max-width: 767px) {
-  .shot--main { aspect-ratio: 4 / 3; } .shot--side { aspect-ratio: 4 / 3; }
-  .shot--main .shot__stage, .shot--side .shot__stage { left: 0; width: 100%; }
+.window__ask { display: grid; align-content: start; gap: 8px; min-height: 120px; padding: 8px 16px 16px; }
+.window__ask p { min-height: 32px; font-size: 20px; line-height: 32px; letter-spacing: -0.01em; }
+.window__buttons { display: flex; gap: 8px; }
+.window__buttons .pill { flex: 1; padding-inline: 8px; }
+.window__count { order: 1; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 18px; line-height: 24px; font-variant-numeric: tabular-nums; }
+@media (min-width: 560px) {
+  .window__shots { --z: 2.77; grid-template-columns: 1fr 1fr; }
+  .shot { height: 304px; }
 }
 @media (min-width: 768px) {
-  .shot--main { aspect-ratio: 702 / 526; }
-  .shot--side { aspect-ratio: 4 / 3; }
-  .shot__stage, .shot--side .shot__stage { left: 0; width: 100%; }
-  .place { height: 36px; font-size: 17px; }
-  .shot--main .place { left: 16px; top: 16px; height: 40px; font-size: 18px; }
-  .marks__lines--wide { display: block; }
-  .marks__lines--phone { display: none; }
-  .mark { --m: 56px; width: var(--m); height: var(--m); margin: calc(var(--m) / -2) 0 0 calc(var(--m) / -2); }
-  .mark__pill { clip-path: inset(0 calc(100% - 56px) 0 0 round 28px); }
-  .mark--left .mark__pill { left: auto; right: 0; clip-path: inset(0 0 0 calc(100% - 56px) round 28px); }
-  .mark.is-found .mark__pill, .mark--left.is-found .mark__pill { clip-path: inset(0 0 0 0 round 28px); }
-  .mark.is-found b { opacity: 1; }
-  .mark.is-unseen .unknown { width: 28px; height: 28px; font-size: 16px; }
-  [data-feature='scratch'] { --x: 28.6%; --y: 58.4%; }
-  [data-feature='sticker'] { --x: 59.3%; --y: 62.5%; }
-  [data-feature='cargo'] { --x: 81.5%; --y: 25.1%; }
-  [data-feature='wheel'] { --x: 45.6%; --y: 77%; }
-  .shot--main .shot__frame { --t: 4px; --r: 12px; }
-  .shot__label { right: 16px; bottom: 16px; height: 56px; font-size: 20px; }
-  .counter { gap: 24px; height: 72px; padding-left: 16px; }
-  .counter__text { font-size: 22px; line-height: 30px; }
-  .search__bar { flex-direction: row; align-items: center; justify-content: space-between; padding-right: 8px; }
-  .search__buttons { min-height: 56px; }
-  .search__buttons .btn { height: 56px; }
+  .search { grid-template-columns: 1fr auto; align-items: end; padding-bottom: var(--inset); }
+  .search__panel { grid-row: 2; grid-column: 1 / -1; margin-inline: var(--inset); padding: 16px; }
+  .search__next { grid-area: 1 / 2; margin: 0 var(--pad) 0 0; }
+  .window { grid-template-columns: 272px minmax(0, 1fr); grid-template-rows: auto auto; }
+  .window__list { grid-template-columns: none; align-content: start; gap: 8px; padding: 12px; }
+  .row { display: flex; align-items: center; gap: 16px; height: 80px; padding: 0 12px; }
+  .row__pic { flex-shrink: 0; }
+  .row__text { position: static; flex: 1; width: auto; height: auto; clip-path: none; display: grid; }
+  .window__count { order: 0; grid-area: 2 / 1; display: flex; align-items: center; padding: 0 24px; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; }
+  .window__shots, .window__ask { border-left: 1px solid var(--line); }
+  .window__shots { --z: 3.3; grid-area: 1 / 2; padding: 12px; }
+  .shot { height: 320px; }
+  [data-finish] { display: none; }
+  .place { left: 12px; top: 12px; height: 40px; font-size: 18px; }
+  .window__ask { grid-area: 2 / 2; min-height: 128px; padding: 16px; border-top: 1px solid var(--line); }
 }
-/* На телефоне место есть только для кружка с галочкой */
-@media (max-width: 767px) { .mark__pill { width: 48px; padding: 0 12px; overflow: hidden; clip-path: none; } }
 @media (min-width: 992px) {
-  .search__shots { grid-template-columns: 776fr 384fr; grid-template-rows: 1fr 1fr; }
-  .shot--main { grid-column: 1; grid-row: 1 / 3; aspect-ratio: 776 / 580; }
-  .shot--side { aspect-ratio: auto; }
-  .search__bar { min-height: 80px; padding: 0 8px; }
-  .counter { padding-left: 8px; }
-  .search__buttons { display: flex; gap: 8px; }
+  .window { grid-template-columns: 296px minmax(0, 1fr); grid-template-rows: auto 80px; }
+  .window__shots { --z: 2.77; }
+  .shot { height: 384px; }
+  .window__ask { display: flex; align-items: center; justify-content: space-between; min-height: 0; padding: 0 16px 0 24px; }
+  .window__buttons .pill { flex: none; padding-inline: 24px; }
 }
 @media (min-width: 1248px) {
-  .block--search { padding-bottom: 16px; }
+  .search__panel { padding: 24px; }
+  .window { grid-template-columns: 360px minmax(0, 1fr); }
+  .shot { height: 424px; }
+  .window__ask p { font-size: 22px; }
 }
 
-/* ───────── 4 · Результат ───────── */
-.verdict { position: relative; display: grid; gap: 24px; padding-inline: var(--pad); }
-.verdict__title { font-size: 46px; line-height: 48px; letter-spacing: -0.045em; }
-.verdict__wait { position: absolute; left: var(--pad); right: var(--pad); bottom: 0; visibility: hidden; font-size: 20px; line-height: 28px; color: var(--text-2); }
-.verdict__score { display: grid; gap: 16px; align-content: end; }
-.verdict__score p { font-size: 24px; line-height: 32px; letter-spacing: -0.03em; }
-.score { display: flex; gap: 8px; }
-.score i { width: 28px; height: 28px; background: var(--brand); }
-.score .unknown { background: none; font-size: 17px; }
+/* На телефоне последний шаг стоит прямо в окне, вторая такая же кнопка снизу не нужна */
+@media (max-width: 767px) { .search.is-finished .search__next { visibility: hidden; } }
 
-.pair { position: relative; display: grid; justify-items: stretch; gap: 16px; padding-inline: var(--inset); }
-.pair__links { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; visibility: hidden; pointer-events: none; stroke: var(--brand); stroke-width: 4; }
-.pair__links circle { fill: var(--brand); stroke: #fff; stroke-width: 3; }
-.pair__photo { position: relative; aspect-ratio: 4 / 3; }
-.pair__photo > img { width: 100%; height: 100%; object-fit: cover; border-radius: var(--r-md); background: var(--panel); }
-.pair__photo .corners { left: 21.7%; top: 74.6%; width: 11.6%; height: 10%; transform: translate(-50%, -50%); }
-.pair__unseen { position: absolute; left: 46.9%; top: 75.2%; margin: -20px 0 0 -20px; width: 40px; height: 40px; background: #fffbeb; font-size: 20px; visibility: hidden; }
-.pair figcaption { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding: 16px 8px 0; font-size: 20px; line-height: 28px; letter-spacing: -0.02em; }
-.pair .plate { width: 168px; height: 36px; margin-block: 8px; border-radius: 6px; }
-.pair__arrow svg { stroke: var(--text); stroke-width: 3; border-radius: 999px; background: var(--brand); }
-.pair__arrow--down { justify-self: center; position: relative; z-index: 3; }
-.pair__middle { display: none; }
-.guess { display: flex; align-items: center; gap: 16px; }
-.guess__slot { position: relative; display: block; width: 168px; height: 36px; margin: 8px 0 8px 8px; border-radius: 12px; isolation: isolate; }
-.guess__slot::before, .guess__slot::after { content: ''; position: absolute; inset: -8px; z-index: -1; border-radius: inherit; border: 2px dashed var(--brand-ink); }
-.guess__slot::after { border-style: solid; background: var(--brand-soft); opacity: var(--solid, 0); }
-.guess__slot::before { opacity: calc(1 - var(--solid, 0)); background: var(--brand-soft); }
-.guess__slot img { width: 100%; height: 100%; opacity: .55; transform-origin: 0 0; }
-.guess b { font-size: 28px; line-height: 36px; color: var(--brand-ink); }
+/* ───────── 4 · Результат: три ячейки ───────── */
+.verdict { position: relative; justify-items: center; padding-block: var(--top) 40px; text-align: center; }
+.verdict__title { grid-area: 2 / 1; font-size: 34px; line-height: 40px; letter-spacing: -0.04em; }
+.verdict__wait { grid-area: 2 / 1; align-self: center; visibility: hidden; font-size: 18px; line-height: 24px; color: var(--text-2); }
+.cell { display: grid; gap: 24px; padding: 32px var(--pad) 0; border-top: 1px solid var(--line); }
+.cell__head { display: grid; gap: 8px; align-content: start; }
+.cell h3 { font-size: 24px; line-height: 32px; letter-spacing: -0.02em; }
+.cell__head p { color: var(--text-2); }
+.cell__art { padding: 16px 16px 24px; border: 1px solid var(--line); border-bottom: 0; border-radius: var(--r-md) var(--r-md) 0 0; background: var(--panel); }
+.proof { display: grid; gap: 8px; }
+.proof li, .mini { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
+.proof li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; line-height: 24px; }
+.proof .unknown { width: 24px; height: 24px; font-size: 15px; }
+.ok { background: var(--brand); stroke: var(--text); stroke-width: 3; }
+.mini { display: grid; gap: 12px; padding: 12px; }
+.mini .crop { border-radius: 8px; }
+.mini__truck { --z: 1.68; --cx: .411; --cy: .591; height: 152px; }
+[data-plate-from] { position: absolute; left: 21.7%; top: 74.3%; width: 4.6%; aspect-ratio: 298 / 64; transform: translate(-50%, -50%); }
+.guess__slot { position: relative; z-index: 1; display: grid; place-items: center; height: 80px; padding-inline: 12px; border-radius: var(--r-sm); isolation: isolate; }
+.guess__slot::before, .guess__slot::after { content: ''; position: absolute; inset: 0; z-index: -1; border-radius: inherit; border: 2px dashed var(--brand-ink); background: var(--brand-soft); opacity: calc(1 - var(--solid, 0)); }
+.guess__slot::after { border-style: solid; opacity: var(--solid, 0); }
+.guess__slot img { width: 250px; opacity: .6; transform-origin: 0 0; }
+.decide__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.decide__pic { --z: 1.85; --cx: .411; --cy: .489; height: 104px; }
+.decide__ask { font-size: 20px; line-height: 28px; letter-spacing: -0.01em; text-align: center; }
+.decide__buttons { display: grid; align-content: center; gap: 8px; min-height: 104px; }
 @media (min-width: 768px) {
-  .verdict { grid-template-columns: 1fr auto; align-items: end; }
-  .verdict__title { font-size: 56px; line-height: 58px; }
-  .verdict__wait { font-size: 26px; line-height: 34px; }
-  .verdict__score { padding-bottom: 8px; }
-  .verdict__score p { font-size: 26px; line-height: 34px; }
-  .pair { grid-template-columns: 1fr 1fr; gap: 40px; }
-  .pair figcaption { flex-direction: column; align-items: flex-start; padding: 16px 0 0 16px; font-size: 24px; line-height: 32px; }
-  .pair .plate, .guess__slot { width: 242px; height: 52px; }
-  .guess b { font-size: 36px; line-height: 44px; }
-  .pair__arrow--down { display: none; }
-  .pair__fig { grid-area: 1 / 1; }
-  .pair__fig--guess { grid-column: 2; }
-  /* Невидимая копия снимка посередине: стрелка всегда стоит на половине его высоты */
-  .pair__middle { display: grid; place-items: center; grid-area: 1 / 1 / 2 / 3; justify-self: center; align-self: start; z-index: 3; width: calc((100% - 40px) / 2); aspect-ratio: 4 / 3; pointer-events: none; }
-  .pair__arrow--side svg { width: 88px; height: 44px; }
+  .verdict { padding-bottom: 48px; }
+  .verdict__title { font-size: 48px; line-height: 56px; }
+  .verdict__wait { font-size: 24px; line-height: 32px; }
+}
+@media (min-width: 560px) and (max-width: 991px) {
+  .cell { grid-template-columns: 1fr minmax(0, 336px); }
 }
 @media (min-width: 992px) {
-  .verdict__title { font-size: 64px; line-height: 66px; }
-  .verdict__score p { font-size: 28px; line-height: 36px; }
-  .score i { width: 30px; height: 30px; }
-  .pair { gap: 48px; padding-bottom: 8px; }
-  .pair figcaption { padding: 24px 0 0 16px; }
-  .pair__middle { width: calc((100% - 48px) / 2); }
+  .cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 1fr; border-top: 1px solid var(--line); }
+  .cell { grid-row: span 2; grid-template-rows: subgrid; gap: 32px; padding: 40px 24px 0; border-top: 0; }
+  .cell + .cell { border-left: 1px solid var(--line); }
+  .cell__art { padding: 8px 8px 24px; }
+  .proof li { padding-inline: 12px; }
 }
 @media (min-width: 1248px) {
-  .block--result { gap: 56px; }
-  .verdict { grid-template-columns: 1fr 380px; }
-  .verdict__title { font-size: 76px; line-height: 78px; }
-  .verdict__score { padding-bottom: 0; }
-  .verdict__score p { font-size: 32px; line-height: 40px; }
-  .score i { width: 32px; height: 32px; }
-  .pair { gap: 64px; padding-bottom: 0; }
-  .pair figcaption { flex-direction: row; align-items: center; padding-left: 24px; font-size: 26px; line-height: 34px; }
-  .pair__fig--guess figcaption { flex-direction: row-reverse; padding: 24px 24px 0 0; }
-  .pair .plate, .guess__slot { width: 298px; height: 64px; }
-  .guess { gap: 24px; }
-  .guess b { font-size: 40px; line-height: 48px; }
-  .pair__middle { width: calc((100% - 64px) / 2); }
-  .pair__arrow--side svg { width: 96px; height: 48px; }
-}
-
-.same { padding-top: 40px; border-top: 1px solid var(--line); }
-.same h3 { padding-inline: var(--pad); font-size: 26px; line-height: 34px; letter-spacing: -0.03em; }
-.same__list { display: grid; gap: 8px; padding: 24px var(--inset) 0; }
-.same__card { padding: 8px 8px 16px; border-radius: var(--r-md); background: var(--panel); }
-.same__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.frag { position: relative; aspect-ratio: 158 / 132; border-radius: var(--r-sm); overflow: hidden; }
-.frag img { width: 100%; height: 100%; object-fit: cover; }
-.frag span { position: absolute; left: 8px; bottom: 8px; padding: 0 8px; border-radius: 8px; background: #0a0a0ac7; color: #fff; font-size: 15px; line-height: 28px; }
-.same__card p { display: flex; align-items: center; gap: 8px; padding: 16px 8px 0; font-size: 20px; line-height: 28px; letter-spacing: -0.01em; }
-.ok { background: var(--brand); stroke: var(--text); stroke-width: 2.5; }
-.decides { padding: 0 var(--pad) 40px; font-size: 24px; line-height: 32px; letter-spacing: -0.03em; }
-.decides span { display: block; color: var(--text-3); }
-@media (min-width: 768px) {
-  .same h3 { font-size: 28px; line-height: 36px; }
-  .same__list { grid-template-columns: 1fr 1fr; }
-  .frag { aspect-ratio: 165 / 140; }
-  .decides { padding-bottom: 56px; font-size: 30px; line-height: 40px; }
-}
-@media (min-width: 992px) {
-  .frag { aspect-ratio: 215 / 160; }
-  .decides { padding-bottom: 64px; font-size: 32px; line-height: 42px; }
-  .decides span { display: inline; }
-}
-@media (min-width: 1248px) {
-  .same { padding-top: 48px; }
-  .same h3 { font-size: 32px; line-height: 40px; }
-  .same__list { grid-template-columns: repeat(4, 1fr); padding-top: 32px; }
-  .same__card { padding-bottom: 24px; }
-  .same__pair { grid-template-columns: 1fr; }
-  .frag { aspect-ratio: auto; height: 196px; }
-  .decides { padding-bottom: 72px; font-size: 36px; line-height: 46px; }
+  .verdict { padding-bottom: 64px; }
+  .verdict__title { font-size: 56px; line-height: 64px; }
+  .cell { padding-inline: 32px; }
+  .cell__art { padding: 16px 16px 24px; }
+  .proof li { padding-inline: 16px; }
 }
 
 /* ───────── 5 · Зачем это нужно ───────── */
@@ -700,13 +629,12 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 }
 
 /* ───────── Казахский: слова длиннее, поэтому подписи встают над номером ───────── */
-@media (max-width: 399px) { :lang(kk) .shot--side .place { padding-inline: 8px; font-size: 15px; } }
 :lang(kk) .plan__pills { width: min(100%, 304px); }
 :lang(kk) .answers { width: 240px; }
 @media (min-width: 992px) and (max-width: 1247px) { :lang(kk) .footer__bottom { display: grid; } }
+@media (min-width: 768px) and (max-width: 991px) { :lang(kk) .row { gap: 8px; } :lang(kk) .row__name { font-size: 18px; } }
 @media (min-width: 1248px) {
-  :lang(kk) .pair figcaption, :lang(kk) .trio figcaption { flex-direction: column; align-items: flex-start; }
-  :lang(kk) .pair__fig--guess figcaption { padding: 24px 0 0 24px; }
+  :lang(kk) .trio figcaption { flex-direction: column; align-items: flex-start; }
   :lang(kk) .answers { width: 250px; }
 }
 
@@ -716,10 +644,11 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 }
 /* Меньше движения: без сдвигов и масштаба, остаются только мягкие смены прозрачности */
 @media (prefers-reduced-motion: reduce) {
-  .btn:active, .round:active, .mark:active .mark__dot { transform: none; }
+  .btn:active, .round:active { transform: none; }
+  .pill:active { transform: none; }
+  .shot__stage, .seam, .shot__frame { transition: opacity 200ms ease !important; }
+  .seam { transform: none; }
   .menu__sheet { transform: none; }
-  .mark__pill { transition: opacity 120ms ease; }
-  .counter__squares i::after { transform: none; transition: opacity 240ms ease; }
 }
 
 /* ───────── Печать и PDF ───────── */
@@ -727,12 +656,12 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 @media print {
   * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
   body { opacity: 1 !important; }
-  .trio__card, .plan__card, .frag, .same__card p > *, .squares i, .hero__frame, .hero__chip, .trio figcaption > .plate, .slot__empty, .plan__eye, .plan__pills span {
+  .trio__card, .plan__card, .squares i, .hero__frame, .hero__chip, .trio figcaption > .plate, .slot__empty, .plan__eye, .plan__pills span {
     opacity: 1 !important; visibility: visible !important;
   }
-  .trio__card, .plan__card, .frag { transform: none !important; }
-  .slot__ghost, .mark__ring { opacity: 0 !important; }
+  .trio__card, .plan__card { transform: none !important; }
+  .slot__ghost { opacity: 0 !important; }
   .plan__glass { clip-path: none !important; }
-  .trio__card, .plan__card, .same__card, .search, .pair, .fact { break-inside: avoid; }
+  .trio__card, .plan__card, .search__panel, .cell, .fact { break-inside: avoid; }
   h2, h3, .head { break-after: avoid; }
 }

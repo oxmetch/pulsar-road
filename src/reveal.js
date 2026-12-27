@@ -66,29 +66,6 @@ function fines() {
   whenSeen(tl, many, EDGE)
 }
 
-// А9. Верхний и нижний фрагменты сдвигаются друг к другу, потом галочка
-function sameFeatures({ stacked }) {
-  const axis = stacked ? 'y' : 'x'
-  const cards = $$('.same__card')
-  const build = (tl, card, at) => {
-    const [before, under] = $$('.frag', card)
-    tl.from(before, { opacity: 0, [axis]: -8 }, at)
-      .from(under, { opacity: 0, [axis]: 8 }, '<')
-      .from($('p > :first-child', card), { opacity: 0, scale: 0.95, duration: 0.24 }, '<0.25')
-  }
-  // Карточки одного ряда идут друг за другом, каждый ряд ждёт своей прокрутки
-  const rows = new Map()
-  cards.forEach((card) => {
-    const key = card.offsetTop
-    rows.set(key, [...(rows.get(key) ?? []), card])
-  })
-  rows.forEach((row) => {
-    const tl = gsap.timeline()
-    row.forEach((card, i) => build(tl, card, i * 0.08))
-    whenSeen(tl, row[0], EDGE)
-  })
-}
-
 // А10. Три шага проверки. Во втором номер закрывается матовым стеклом
 function plan({ row }) {
   const cards = $$('.plan__card')
@@ -113,9 +90,8 @@ export function initReveal() {
       motion: '(prefers-reduced-motion: no-preference)',
       tablet: '(min-width: 768px)',
       laptop: '(min-width: 992px)',
-      desktop: '(min-width: 1248px)',
     },
-    ({ conditions: { motion, tablet, laptop, desktop } }) => {
+    ({ conditions: { motion, tablet, laptop } }) => {
       // Меньше движения: ничего не прячем и не двигаем, результат виден сразу.
       // После поворота экрана уже показанное второй раз не проигрываем.
       if (!motion || played.hero) {
@@ -127,7 +103,6 @@ export function initReveal() {
       emptyPlate()
       threePhotos({ row: tablet })
       fines()
-      sameFeatures({ stacked: desktop })
       plan({ row: laptop })
     },
   )
