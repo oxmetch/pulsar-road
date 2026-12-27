@@ -391,13 +391,12 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .search.is-scan .shot__frame { opacity: 1; transform: translate(-50%, -50%); transition: opacity 240ms ease, transform 400ms var(--ease-out); }
 .place { position: absolute; left: 8px; top: 8px; display: flex; align-items: center; height: 32px; padding-inline: 16px; border-radius: 999px; background: var(--surface); font-size: 16px; font-weight: 500; white-space: nowrap; }
 .search.is-unseen .shot:nth-child(2) .shot__frame { --c: #fff; }
-/* Круг между снимками: заполняется, потом галочка или «?» */
+/* Круг между снимками: крутится, потом галочка или «?» */
 .seam { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--surface); box-shadow: 0 0 0 4px var(--surface); opacity: 0; transform: scale(0.8); transition: opacity 120ms ease, transform 120ms ease; }
 .search.is-scan .seam { opacity: 1; transform: none; transition: opacity 200ms var(--ease-out), transform 240ms var(--ease-out), background-color 160ms ease; }
 .seam > * { grid-area: 1 / 1; }
-.ring { transform: rotate(-90deg); }
-.ring circle { fill: none; stroke: var(--line); stroke-width: 4; }
-.ring .ring__fill { stroke: var(--brand); stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ring { stroke: var(--line); stroke-width: 4; }
+.ring path { stroke: var(--brand); }
 .tick { stroke-width: 2.5; opacity: 0; transform: scale(0.6); }
 .seam > .unknown, .search.is-answered .ring, .search.is-unseen .tick { display: none; }
 .search.is-answered .seam { background: var(--brand); }

@@ -1,5 +1,5 @@
 // Поиск примет: проверка идёт сама, человек только смотрит. Оба снимка едут к примете,
-// вокруг неё сходятся рамки, круг между снимками заполняется и становится галочкой.
+// вокруг неё сходятся рамки, круг между снимками крутится и становится галочкой.
 // После четвёртой приметы видна вся фура, и проверка начинается заново.
 // Вид окна описан в style.css и зависит от data-feature и классов is-*.
 import { gsap, reduced } from './motion.js'
@@ -14,7 +14,7 @@ export function initSearch({ onShowResult }) {
   const keys = rows.map((row) => row.dataset.row)
   const count = $('.window__count')
   const question = $('[data-question]')
-  const ring = $('.ring__fill')
+  const ring = $('.ring')
   const toggle = $('[data-toggle]') // «Пауза» или «Продолжить»
   const resultButton = $('[data-show-result]')
 
@@ -70,12 +70,12 @@ export function initSearch({ onShowResult }) {
     run = gsap
       .timeline({ onComplete: done })
       // Снимки почти доехали: сходятся рамки и появляется круг
-      .set(ring, { strokeDashoffset: known ? 0 : 1 }, instant ? 0.01 : 0.2)
       .call(() => mark(known), null, instant ? 0.01 : 0.2)
       .call(() => root.classList.add('is-scan'), null, instant ? 0.02 : 0.58)
     if (!known) {
       run
-        .to(ring, { strokeDashoffset: 0, duration: 0.9, ease: 'none' }, '+=0.27')
+        // Загрузка: полтора оборота, пока идёт сравнение. Стоит в общей цепочке, поэтому «Пауза» останавливает и её
+        .fromTo(ring, { rotation: 0 }, { rotation: 540, duration: 1.17, ease: 'none' })
         .call(() => {
           answered.add(key)
           mark(true)
@@ -87,7 +87,7 @@ export function initSearch({ onShowResult }) {
     sync()
   }
 
-  // Что показывает круг: заполняется, галочка или «?»
+  // Что показывает круг: загрузка, галочка или «?»
   function mark(isDone) {
     root.classList.toggle('is-answered', isDone)
     root.classList.toggle('is-unseen', isDone && current === HIDDEN)
