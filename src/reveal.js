@@ -1,5 +1,5 @@
 // Анимации, которые запускаются прокруткой. Каждая играет один раз.
-// Номера А0–А10 совпадают с описанием движения в макете.
+// Номера А0–А12 совпадают с описанием движения в макете.
 import { gsap, ScrollTrigger, whenSeen } from './motion.js'
 
 const $$ = (sel, root = document) => gsap.utils.toArray(sel, root)
@@ -40,6 +40,43 @@ function fines() {
   whenSeen(tl, many, EDGE)
 }
 
+// А12. Счётчик, как на smartrail.kz: каждая цифра прокручивает ленту из 10 цифр снизу вверх
+// и встаёт на значение. Числа идут волной через 0,15 с, цифры внутри числа едут вместе.
+const COUNT = { duration: 1.4, step: 0.15, start: 'top 92%' }
+
+function counters({ row }) {
+  const numbers = $$('.fact__num')
+  const values = numbers.map((el) => el.textContent)
+  const restore = (i) => (numbers[i].textContent = values[i])
+
+  const roll = (tl, el, i, at) => {
+    // Лента заканчивается нужной цифрой: d+1, d+2, … , d
+    const digits = [...values[i]].map((ch) => {
+      if (!/\d/.test(ch)) return ch
+      const strip = Array.from({ length: 10 }, (_, k) => `<i>${(+ch + 1 + k) % 10}</i>`).join('')
+      return `<span class="odo__col"><span class="odo__ph">${ch}</span><span class="odo__strip">${strip}</span></span>`
+    })
+    el.innerHTML = `<span class="sr">${values[i]}</span><span aria-hidden="true">${digits.join('')}</span>`
+    const strips = $$('.odo__strip', el)
+    gsap.set(strips, { yPercent: 10 }) // лента под окошком: до старта цифр не видно
+    tl.to(strips, { yPercent: -90, duration: COUNT.duration, onComplete: restore, onCompleteParams: [i] }, at)
+      .fromTo(strips, { filter: 'blur(2px)' }, { filter: 'blur(0px)', duration: 0.9, ease: 'none' }, at)
+  }
+
+  if (row) {
+    const tl = gsap.timeline()
+    numbers.forEach((el, i) => roll(tl, el, i, i * COUNT.step))
+    whenSeen(tl, numbers[0], COUNT.start)
+  } else {
+    numbers.forEach((el, i) => {
+      const tl = gsap.timeline()
+      roll(tl, el, i, 0)
+      whenSeen(tl, el, COUNT.start)
+    })
+  }
+  return () => numbers.forEach((_, i) => restore(i))
+}
+
 export function initReveal() {
   const played = { hero: false }
   gsap.matchMedia().add(
@@ -61,6 +98,7 @@ export function initReveal() {
       cardsInTurn('.trio', '.trio__card', tablet)
       fines()
       cardsInTurn('.plan', '.plan__card', laptop)
+      return counters({ row: laptop }) // при повороте экрана возвращаем обычный текст
     },
   )
   // Шрифты меняют высоту текста, поэтому точки запуска считаем заново

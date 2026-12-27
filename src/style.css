@@ -71,6 +71,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 :focus { outline: none; }
 :focus-visible { outline: 3px solid var(--brand-ink); outline-offset: 3px; }
 h2[tabindex]:focus-visible, main:focus-visible, section:focus-visible { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 .skip { position: absolute; left: 16px; top: -80px; z-index: 5; padding: 16px 24px; border-radius: 999px; background: var(--text); color: #fff; }
 .skip:focus { top: 8px; }
@@ -561,7 +562,12 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .fact { display: grid; gap: 8px; padding: 32px var(--pad); }
 .fact + .fact { border-top: 1px solid var(--line); }
 .fact > div { display: grid; gap: 8px; align-content: start; }
-.fact__num { font-size: 48px; line-height: 52px; letter-spacing: -0.04em; }
+.fact__num { font-size: 48px; line-height: 52px; letter-spacing: -0.04em; font-kerning: none; }
+/* Счётчик: невидимая цифра держит ширину и строку, лента лежит поверх и обрезана окошком */
+.odo__col { position: relative; display: inline-block; clip-path: inset(0 -.2em); }
+.odo__ph { visibility: hidden; }
+.odo__strip { position: absolute; inset: 0 0 auto; display: flex; flex-direction: column; align-items: center; }
+.odo__strip i { font-style: normal; }
 .fact__text { color: var(--text-2); }
 .fact__src { font-size: 16px; line-height: 24px; color: var(--text-3); }
 @media (min-width: 768px) {
@@ -734,6 +740,8 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
     opacity: 1 !important; visibility: visible !important;
   }
   .trio__card, .plan__card { transform: none !important; }
+  .odo__ph { visibility: visible; }
+  .odo__strip { display: none; }
   .gone__lines { clip-path: none !important; }
   .trio__card, .plan__card, .search__panel, .cell, .fact { break-inside: avoid; }
   h2, h3, .head { break-after: avoid; }
