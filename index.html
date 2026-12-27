@@ -41,9 +41,9 @@
         <a href="#check">Как проверим</a>
       </nav>
       <div class="header__end">
-        <a class="lang" href="{{otherLink}}" lang="{{otherLang}}" hreflang="{{otherLang}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>{{otherName}}</a>
+        <a class="lang" href="{{otherLink}}" lang="{{otherLang}}" hreflang="{{otherLang}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>{{otherName}}</a>
         <button class="round menu-open" type="button" aria-haspopup="dialog" aria-label="Открыть меню">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h16M4 15h16"/></svg>
+          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-menu"/></svg>
         </button>
       </div>
     </div>
@@ -58,9 +58,9 @@
             <span class="brand__note">Весовой контроль</span>
           </div>
           <div class="header__end">
-            <a class="lang" href="{{otherLink}}" lang="{{otherLang}}" hreflang="{{otherLang}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 1 0 0-20M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></svg>{{otherName}}</a>
-            <button class="round menu-close" type="button" aria-label="Закрыть меню">
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            <a class="lang" href="{{otherLink}}" lang="{{otherLang}}" hreflang="{{otherLang}}"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-globe"/></svg>{{otherName}}</a>
+            <button class="round menu-close" type="button" autofocus aria-label="Закрыть меню">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>
             </button>
           </div>
         </div>
@@ -79,6 +79,7 @@
             <a href="{{whatsappLink}}" target="_blank" rel="noopener">WhatsApp</a>
             <a href="{{telegramLink}}" target="_blank" rel="noopener">Telegram</a>
           </div>
+          <div class="menu__band" aria-hidden="true"></div>
         </div>
       </div>
     </div>
@@ -95,7 +96,7 @@
             <p>Водитель снял номер перед весовой аркой. Покажем, как узнать фуру по царапинам, наклейкам и грузу.</p>
             <a class="btn btn--dark" href="#photos">
               Посмотреть, как её узнать
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-down"/></svg>
             </a>
           </div>
         </div>
@@ -117,7 +118,7 @@
                 alt="Бампер крупно: место для номера пустое">
               <span class="gone hero__gone" aria-hidden="true"><i class="gone__lines"></i><span class="corners"><i></i><i></i><i></i><i></i></span></span>
               <span class="hero__mark">
-                <svg class="hero__arrow" width="28" height="20" viewBox="0 0 28 20" aria-hidden="true"><path d="M14 2 26 18H2Z"/></svg>
+                <svg class="hero__arrow" width="24" height="22" viewBox="1 2 22 20" aria-hidden="true"><path d="M13.73 4a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/></svg>
                 <span class="hero__word">Номера нет</span>
               </span>
             </div>
@@ -188,17 +189,17 @@
             <div class="window__shots">
                 <div class="shot"><div class="shot__stage"><img src="/img/before-1200.webp" srcset="/img/before-480.webp 480w, /img/before-800.webp 800w, /img/before-1200.webp 1200w, /img/before-1800.webp 1800w, /img/before-2400.webp 2400w" sizes="1300px" width="2400" height="1800" loading="lazy" alt="КамАЗ до арки, номер на месте"></div><span class="corners corners--brand shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="place">До арки</span></div>
                 <div class="shot"><div class="shot__stage"><img src="/img/under-1200.webp" srcset="/img/under-480.webp 480w, /img/under-800.webp 800w, /img/under-1200.webp 1200w, /img/under-1800.webp 1800w, /img/under-2400.webp 2400w" sizes="1300px" width="2400" height="1800" loading="lazy" alt="КамАЗ под аркой, номера нет"><span class="gone gone--side" aria-hidden="true"><i class="gone__lines"></i><span class="corners"><i></i><i></i><i></i><i></i></span></span></div><span class="corners corners--brand shot__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="place">Под аркой</span></div>
-                <span class="seam" aria-hidden="true"><svg class="ring" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><circle class="ring__fill" cx="16" cy="16" r="13" pathLength="1"/></svg><svg class="tick" width="24" height="24" viewBox="0 0 22 22"><path d="M4 11.5l4.5 4.5L18 6"/></svg><i class="unknown">?</i></span>
+                <span class="seam" aria-hidden="true"><svg class="ring" width="32" height="32" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/><circle class="ring__fill" cx="16" cy="16" r="13" pathLength="1"/></svg><svg class="tick" width="24" height="24" viewBox="0 0 24 24"><use href="#i-check"/></svg><i class="unknown">?</i></span>
             </div>
             <div class="window__ask">
               <p data-question>Начинаем проверку</p>
               <div class="window__buttons">
-                <button class="pill toggle" type="button" data-toggle="pause"><span class="toggle__label">Пауза</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path class="toggle__pause" d="M8 5v14M16 5v14"/><path class="toggle__play" d="M8 5l11 7-11 7z"/></svg></button>
+                <button class="pill toggle" type="button" data-toggle="pause"><span class="toggle__label">Пауза</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use class="toggle__pause" href="#i-pause"/><use class="toggle__play" href="#i-play"/></svg></button>
               </div>
             </div>
           </div>
         </div>
-        <div class="search__next"><a class="btn btn--dark" href="#result" data-show-result hidden>Показать результат <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M19 12l-7 7-7-7"/></svg></a></div>
+        <div class="search__next"><a class="btn btn--dark" href="#result" data-show-result hidden>Показать результат <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow-down"/></svg></a></div>
       </div>
     </section>
 
@@ -215,9 +216,9 @@
             <div class="cell__head"><h3>Совпало 3 из 4 примет</h3><p>Четвёртую закрыл бетонный блок</p></div>
             <div class="cell__art">
               <ul class="proof">
-                <li><svg class="ok" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Царапина на двери</li>
-                <li><svg class="ok" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Наклейка на кабине</li>
-                <li><svg class="ok" width="24" height="24" viewBox="0 0 28 28" aria-hidden="true"><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Груз и тент</li>
+                <li><svg class="ok" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Царапина на двери</li>
+                <li><svg class="ok" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Наклейка на кабине</li>
+                <li><svg class="ok" width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Груз и тент</li>
                 <li><i class="unknown" aria-hidden="true">?</i>Колесо не видно</li>
               </ul>
             </div>
@@ -325,7 +326,7 @@
             </li>
             <li class="plan__card plan__card--hide">
               <div class="plan__art">
-                <span class="plan__plate"><img src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt=""><img class="plan__glass" src="/img/plate-hidden-840.webp" width="840" height="181" alt=""><svg class="plan__eye" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49M14.084 14.158a3 3 0 0 1-4.242-4.242M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143M2 2l20 20"/></svg></span>
+                <span class="plan__plate"><img src="/img/plate-840.webp" width="840" height="181" loading="lazy" alt=""><img class="plan__glass" src="/img/plate-hidden-840.webp" width="840" height="181" alt=""><svg class="plan__eye" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-eye-off"/></svg></span>
                 <div class="plan__pills" aria-hidden="true"><span>Царапины</span><span>Наклейки</span><span>Груз</span><span>Колёса</span></div>
               </div>
               <div class="plan__text">
@@ -337,9 +338,9 @@
             <li class="plan__card">
               <div class="plan__art plan__art--dark">
                 <ul class="answers">
-                  <li><svg viewBox="0 0 28 28" aria-hidden="true"><path class="fill" fill="#22D3EE" d="M0 0h28v28H0z"/><path d="M7.5 14.5l4.5 4.5 8.5-9.5"/></svg>Узнала верно</li>
-                  <li><svg viewBox="0 0 28 28" aria-hidden="true"><path class="fill" fill="#EF4444" d="M0 0h28v28H0z"/><path d="M9 9l10 10M19 9L9 19"/></svg>Ошиблась</li>
-                  <li><svg viewBox="0 0 28 28" aria-hidden="true"><path class="fill" fill="#FBBF24" d="M0 0h28v28H0z"/><path d="M8 14h12"/></svg>Не уверена</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>Узнала верно</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-x"/></svg>Ошиблась</li>
+                  <li><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-minus"/></svg>Не уверена</li>
                 </ul>
               </div>
               <div class="plan__text">
@@ -365,7 +366,7 @@
           <p class="meeting__text">Сейчас это идея. Обсудим, где и как проверить её на дороге.</p>
           <div class="meeting__action">
             <a class="btn btn--dark btn--main" href="{{meetingLink}}" target="_blank" rel="noopener">
-              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-message-circle"/></svg>
               Назначить встречу
             </a>
             <p>Обсудим проверку на одной арке. Можно по видео. Откроется WhatsApp</p>
@@ -407,8 +408,19 @@
   </footer>
 
   <svg class="sprite" aria-hidden="true">
-    <symbol id="i-yes" viewBox="0 0 36 36"><path fill="#0A0A0A" d="M0 0h36v36H0z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M10 18.5l5.5 5.5L26 12.5"/></symbol>
-    <symbol id="i-no" viewBox="0 0 36 36"><path fill="none" stroke="#5C6166" stroke-width="1.75" stroke-dasharray="4 3" d="M1 1h34v34H1z"/><path fill="none" stroke="#5C6166" stroke-width="3" stroke-linecap="round" d="M12.5 12.5l11 11M23.5 12.5l-11 11"/></symbol>
+    <!-- Иконки Lucide (lucide.dev), лицензия ISC -->
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/><rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></symbol>
+    <symbol id="i-eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.8 10.8 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+    <symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></symbol>
+    <symbol id="i-yes" viewBox="0 0 36 36"><path fill="#0A0A0A" d="M0 0h36v36H0z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" transform="translate(6 6)" d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-no" viewBox="0 0 36 36"><path fill="none" stroke="#5C6166" stroke-width="1.75" stroke-dasharray="4 3" d="M1 1h34v34H1z"/><path fill="none" stroke="#5C6166" stroke-width="3" stroke-linecap="round" transform="translate(6 6)" d="M18 6 6 18M6 6l12 12"/></symbol>
   </svg>
 
   <script type="module" src="/src/main.js"></script>

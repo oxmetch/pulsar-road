@@ -188,15 +188,14 @@ main > section[id] { scroll-margin-top: calc(var(--hdr) + 32px - var(--top)); }
 .menu::backdrop { background: none; }
 .menu__sheet {
   display: flex; flex-direction: column; min-height: 100%; max-height: 100%; overflow-y: auto; background: var(--bg);
-  opacity: 0; transform: translateY(-12px);
-  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
 }
-.menu.is-open .menu__sheet { opacity: 1; transform: none; transition-duration: 240ms; }
-.menu.is-instant .menu__sheet { transition: none; }
 .menu__body { flex: 1; display: flex; border-bottom: 0; }
 .menu__body > .col { flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; }
 .menu__links a { display: flex; align-items: center; height: 76px; padding-inline: var(--pad); border-bottom: 1px solid var(--line); font-size: 28px; line-height: 34px; letter-spacing: -0.02em; }
-.menu__contacts { padding: 0 var(--pad) calc(40px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: 1fr 1fr; }
+.menu__contacts { margin-top: auto; padding: 0 var(--pad); display: grid; grid-template-columns: 1fr 1fr; }
+/* Полоса клеток внизу меню: 25 × 3 клетки, их рисует menu.js */
+.menu__band { position: relative; flex-shrink: 0; aspect-ratio: 25 / 3; }
+.menu__band i { position: absolute; width: 4.1%; height: 33.8%; }
 .menu__contacts p { grid-column: 1 / -1; font-size: 16px; line-height: 24px; color: var(--text-3); }
 .menu__contacts a, .footer__list a { display: flex; align-items: center; min-height: 48px; }
 .wide { grid-column: 1 / -1; }
@@ -218,7 +217,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .hero__gone .gone__lines { inset: 21.4% 8.5%; }
 .hero__gone .corners { --t: 2.5px; --l: 12%; }
 .hero__mark { position: absolute; left: 50%; top: calc(62.9% + 2px); translate: -50% 0; display: grid; justify-items: center; gap: 4px; color: #fff; font-size: 18px; line-height: 24px; font-weight: 500; white-space: nowrap; }
-.hero__arrow { width: 20px; height: 14px; fill: var(--alarm); stroke: var(--alarm); }
+.hero__arrow { width: 18px; height: 16px; fill: var(--alarm); stroke: var(--alarm); }
 .steps-art { --s: 28px; position: absolute; right: 0; top: 0; width: calc(var(--s) * 3); height: calc(var(--s) * 2); }
 .steps-art i { position: absolute; width: var(--s); height: var(--s); left: 0; top: 0; background: #cffafe; }
 .steps-art i:nth-child(2) { left: var(--s); background: #a5f3fc; }
@@ -240,7 +239,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .hero__gone { --step: 8.5px; --w: 2.8px; }
   .hero__gone .corners { --t: 4px; --r: 7px; }
   .hero__mark { top: calc(62.9% + 1px); gap: 6px; font-size: 22px; line-height: 28px; }
-  .hero__arrow { width: 28px; height: 20px; }
+  .hero__arrow { width: 24px; height: 22px; }
   .steps-art { --s: 44px; }
   .hero__text { padding: 32px 16px 40px; grid-template-columns: auto 336px; justify-content: space-between; gap: 24px; }
   h1 { font-size: 48px; line-height: 52px; letter-spacing: -0.04em; }
@@ -412,9 +411,8 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .window__buttons { display: flex; gap: 8px; }
 /* До 992 на кнопке только значок, подпись слышна в программе чтения с экрана */
 .toggle { gap: 8px; width: 48px; padding: 0; flex-shrink: 0; }
-.toggle svg { stroke-width: 2.4; }
 .toggle__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.toggle path { display: none; }
+.toggle use { display: none; }
 .toggle[data-toggle='pause'] .toggle__pause, .toggle[data-toggle='play'] .toggle__play { display: inline; }
 .window__count { order: 1; padding: 12px 16px; border-top: 1px solid var(--line); font-size: 18px; line-height: 24px; font-variant-numeric: tabular-nums; }
 /* Снимки друг над другом: рамка колеса ниже карточки, вторая подпись не касается круга */
@@ -477,7 +475,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .proof li, .mini { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--surface); }
 .proof li { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 16px; line-height: 24px; }
 .proof .unknown { width: 24px; height: 24px; font-size: 15px; }
-.ok { background: var(--brand); stroke: var(--text); stroke-width: 3; }
+.ok { padding: 3px; background: var(--brand); stroke: var(--text); stroke-width: 3; }
 .mini { display: grid; gap: 12px; padding: 12px; }
 .mini .crop { border-radius: 8px; }
 .mini__truck { --z: 1.68; --cx: .411; --cy: .591; height: 152px; }
@@ -618,8 +616,9 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
 .plan__pills span { display: flex; align-items: center; height: 40px; padding-inline: 16px; border: 1.5px solid var(--text); border-radius: 999px; font-weight: 500; }
 .answers { display: grid; gap: 16px; width: 210px; font-size: 24px; line-height: 32px; letter-spacing: -0.02em; }
 .answers li { display: flex; align-items: center; gap: 16px; }
-.answers svg { width: 40px; height: 40px; stroke: var(--text); stroke-width: 2.75; }
-.answers .fill { stroke: none; }
+.answers svg { width: 40px; height: 40px; padding: 6px; background: var(--brand); stroke: var(--text); stroke-width: 3; }
+.answers li:nth-child(2) svg { background: #ef4444; }
+.answers li:nth-child(3) svg { background: #fbbf24; }
 .plan__text { display: grid; gap: 8px; padding: 24px 16px; }
 .plan__num { font: 400 18px/24px 'JetBrains Mono Variable', ui-monospace, monospace; color: var(--brand-ink); }
 .plan__text h3 { font-size: 24px; line-height: 32px; letter-spacing: -0.02em; }
@@ -657,7 +656,7 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .plan__pills span { height: 44px;  }
   .answers { gap: 24px; width: 250px; font-size: 26px; line-height: 34px; }
   .answers li { gap: 16px; }
-  .answers svg { width: 44px; height: 44px; }
+  .answers svg { width: 44px; height: 44px; padding: 7px; }
   .plan__text { padding: 24px 16px; }
   .plan__text h3 { font-size: 26px; line-height: 34px; }
   .plan__text p { font-size: 20px; line-height: 30px; }
@@ -739,7 +738,6 @@ h1 { font-size: 38px; line-height: 42px; letter-spacing: -0.035em; }
   .pill:active { transform: none; }
   .shot__stage, .seam, .shot__frame { transition: opacity 200ms ease !important; }
   .seam { transform: none; }
-  .menu__sheet { transform: none; }
 }
 
 /* ───────── Печать и PDF ───────── */
