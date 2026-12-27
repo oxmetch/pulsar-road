@@ -74,12 +74,15 @@ function countInTurn(counters, start) {
 
 const facts = () => countInTurn($$('.fact__num').map(odometer), COUNT.start)
 
-// А3. Один квадрат против сорока восьми: 15 мс на квадрат. Квадраты ложатся вслед за цифрами суммы
+// А3. Один квадрат против сорока восьми. Квадраты вспыхивают вразброс, пока крутятся цифры суммы.
+// Порядок случайный, при каждой загрузке новый
+const SQUARE = { opacity: 0, scale: 0.6, duration: 0.3, stagger: { amount: 1.2, from: 'random' } }
+
 function fines() {
   const sums = $$('.fine').map((fine) => {
     const counter = odometer(fine.querySelector('.fine__sum'))
     const squares = fine.querySelector('.squares').children
-    counter.tl.from(squares, { opacity: 0, duration: 0.12, stagger: 0.015 }, 0.3)
+    counter.tl.from(squares, SQUARE, 0.3)
     return counter
   })
   return countInTurn(sums, EDGE)
